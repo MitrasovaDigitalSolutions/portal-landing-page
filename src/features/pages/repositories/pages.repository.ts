@@ -6,6 +6,8 @@ import type { ApiEnvelopeResult, PaginatedResponse } from "@/types/http.types";
 export interface UpsertPagePayload {
   title: string;
   slug?: string;
+  is_redirect: boolean;
+  redirect_url: string | null;
   meta_title: string | null;
   meta_desc: string | null;
   is_active: boolean;

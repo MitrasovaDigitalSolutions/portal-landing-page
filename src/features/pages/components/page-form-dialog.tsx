@@ -44,6 +44,8 @@ export function PageFormDialog({
     values: {
       title: page?.title ?? "",
       slug: page?.slug ?? "",
+      is_redirect: isHomeLocked ? false : Boolean(page?.is_redirect),
+      redirect_url: page?.redirect_url ?? "",
       meta_title: page?.meta_title ?? "",
       meta_desc: page?.meta_desc ?? "",
       is_active: page ? page.is_active : true,
@@ -51,20 +53,25 @@ export function PageFormDialog({
   });
 
   const applyServerErrors = useServerErrors(methods.setError);
-  const [watchedTitle, watchedSlug] = useWatch({
+  const [watchedTitle, watchedSlug, watchedIsRedirect] = useWatch({
     control: methods.control,
-    name: ["title", "slug"],
+    name: ["title", "slug", "is_redirect"],
   });
+  const isRedirectMode = !isHomeLocked && watchedIsRedirect;
 
   const previewSlug =
     slugifyPageInput(watchedSlug) || slugifyPageInput(watchedTitle) || "slug";
+
+  const invalidateKeys = page
+    ? [queryKeys.pages.all(siteKey), queryKeys.pages.detail(siteKey, page.id)]
+    : [queryKeys.pages.all(siteKey)];
 
   const mutation = useCrudMutation({
     mutationFn: (values: PageFormValues) =>
       page
         ? updatePageAction(page.id, page.slug, values)
         : createPageAction(values),
-    invalidateKeys: [queryKeys.pages.all(siteKey)],
+    invalidateKeys,
     onSuccess: () => {
       methods.reset();
       onOpenChange(false);
@@ -83,7 +90,7 @@ export function PageFormDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={page ? "Edit Halaman Website" : "Tambah Halaman Baru"}
-      description="Konfigurasi judul halaman, slug URL, metadata SEO, dan status aktif."
+      description="Konfigurasi judul halaman, slug URL, mode redirect, metadata SEO, dan status aktif."
       size="lg"
     >
       <FormProvider {...methods}>
@@ -120,18 +127,39 @@ export function PageFormDialog({
             ) : null}
           </div>
 
-          <FormInput<PageFormValues>
-            name="meta_title"
-            label="Meta Title SEO (Opsional)"
-            placeholder="Tentang Kami - Nama Perusahaan"
-          />
+          {!isHomeLocked ? (
+            <FormSwitch<PageFormValues>
+              name="is_redirect"
+              label="Halaman Redirect"
+              description="Arahkan pengunjung langsung ke URL eksternal tanpa konten section."
+            />
+          ) : null}
 
-          <FormTextarea<PageFormValues>
-            name="meta_desc"
-            label="Meta Description SEO (Opsional)"
-            placeholder="Ringkasan deskripsi halaman untuk mesin pencari..."
-            rows={3}
-          />
+          {isRedirectMode ? (
+            <FormInput<PageFormValues>
+              name="redirect_url"
+              type="url"
+              label="URL Tujuan Redirect"
+              placeholder="https://crew.kspmitrasejatipersada.biz.id"
+              required
+              helperText="Wajib URL lengkap (http:// atau https://). Editor section disembunyikan saat mode redirect aktif."
+            />
+          ) : (
+            <>
+              <FormInput<PageFormValues>
+                name="meta_title"
+                label="Meta Title SEO (Opsional)"
+                placeholder="Tentang Kami - Nama Perusahaan"
+              />
+
+              <FormTextarea<PageFormValues>
+                name="meta_desc"
+                label="Meta Description SEO (Opsional)"
+                placeholder="Ringkasan deskripsi halaman untuk mesin pencari..."
+                rows={3}
+              />
+            </>
+          )}
 
           <FormSwitch<PageFormValues>
             name="is_active"

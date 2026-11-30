@@ -18,6 +18,8 @@ export interface PageSummary {
   id: number;
   site_id?: string;
   slug: string;
+  is_redirect?: boolean;
+  redirect_url?: string | null;
   title: string;
   meta_title: string | null;
   meta_desc: string | null;

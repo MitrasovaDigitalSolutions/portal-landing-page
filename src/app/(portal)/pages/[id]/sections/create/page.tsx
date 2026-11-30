@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { NoTenantState } from "@/components/portal/no-tenant-state";
 import { PortalPageHeader } from "@/components/portal/portal-page-header";
 import { SectionEditorForm } from "@/features/pages/components/section-editor-form";
@@ -46,6 +46,9 @@ export default async function CreateSectionPage({
   const pageDetail = pageRes.status === "fulfilled" ? pageRes.value : null;
   if (!pageDetail) {
     notFound();
+  }
+  if (pageDetail.is_redirect) {
+    redirect(`/pages/${pageId}`);
   }
 
   const sectionTypes: SectionTypeDefinition[] =

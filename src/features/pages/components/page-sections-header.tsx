@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Edit2, Lock, Plus } from "lucide-react";
+import { ArrowLeft, Edit2, ExternalLink, Lock, Plus } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,8 @@ export function PageSectionsHeader({
   page,
   onEditPage,
 }: PageSectionsHeaderProps): React.JSX.Element {
+  const isRedirect = Boolean(page.is_redirect);
+
   return (
     <>
       <div className="space-y-3 border-b border-slate-200 pb-4">
@@ -41,11 +43,21 @@ export function PageSectionsHeader({
                 {page.slug === "home" ? <Lock className="size-3" /> : null}
                 /{page.slug}
               </Badge>
+              {isRedirect ? (
+                <Badge
+                  variant="outline"
+                  className="gap-1 rounded-md border-amber-200 bg-amber-50 text-[11px] font-semibold text-amber-700"
+                >
+                  <ExternalLink className="size-3" />
+                  <span>Redirect</span>
+                </Badge>
+              ) : null}
               <StatusBadge status={page.is_active ? "active" : "inactive"} />
             </div>
             <p className="text-xs text-slate-500 sm:text-sm">
-              Kelola susunan section, visibilitas, dan metadata SEO untuk halaman /
-              {page.slug}.
+              {isRedirect
+                ? `Halaman /${page.slug} dikonfigurasi sebagai redirect eksternal.`
+                : `Kelola susunan section, visibilitas, dan metadata SEO untuk halaman /${page.slug}.`}
             </p>
           </div>
 
@@ -60,37 +72,78 @@ export function PageSectionsHeader({
               <span>Edit Halaman</span>
             </Button>
 
-            <Button
-              size="sm"
-              nativeButton={false}
-              render={<Link href={`/pages/${page.id}/sections/create`} />}
-              className="h-9 gap-1.5 rounded-xl px-3.5 text-xs font-semibold shadow-xs"
-            >
-              <Plus className="size-4" />
-              <span>Tambah Section</span>
-            </Button>
+            {isRedirect && page.redirect_url ? (
+              <Button
+                size="sm"
+                nativeButton={false}
+                render={
+                  <a
+                    href={page.redirect_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                className="h-9 gap-1.5 rounded-xl px-3.5 text-xs font-semibold shadow-xs"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>Buka URL Tujuan</span>
+              </Button>
+            ) : null}
+
+            {!isRedirect ? (
+              <Button
+                size="sm"
+                nativeButton={false}
+                render={<Link href={`/pages/${page.id}/sections/create`} />}
+                className="h-9 gap-1.5 rounded-xl px-3.5 text-xs font-semibold shadow-xs"
+              >
+                <Plus className="size-4" />
+                <span>Tambah Section</span>
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>
 
-      <Card className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 sm:grid-cols-2">
-        <div>
-          <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-            Meta Title SEO
+      {isRedirect ? (
+        <Card className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4">
+          <span className="text-[10px] font-bold tracking-wider text-amber-700 uppercase">
+            URL Tujuan Redirect
           </span>
-          <p className="mt-0.5 text-xs font-medium text-slate-700">
-            {page.meta_title ?? "Belum diatur"}
-          </p>
-        </div>
-        <div>
-          <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-            Meta Description SEO
-          </span>
-          <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
-            {page.meta_desc ?? "Belum diatur"}
-          </p>
-        </div>
-      </Card>
+          {page.redirect_url ? (
+            <a
+              href={page.redirect_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex max-w-full items-center gap-1.5 font-mono text-xs font-semibold text-slate-800 hover:text-primary"
+            >
+              <span className="truncate">{page.redirect_url}</span>
+              <ExternalLink className="size-3.5 shrink-0" />
+            </a>
+          ) : (
+            <p className="mt-0.5 text-xs text-slate-600">Belum diatur</p>
+          )}
+        </Card>
+      ) : (
+        <Card className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 sm:grid-cols-2">
+          <div>
+            <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              Meta Title SEO
+            </span>
+            <p className="mt-0.5 text-xs font-medium text-slate-700">
+              {page.meta_title ?? "Belum diatur"}
+            </p>
+          </div>
+          <div>
+            <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              Meta Description SEO
+            </span>
+            <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
+              {page.meta_desc ?? "Belum diatur"}
+            </p>
+          </div>
+        </Card>
+      )}
     </>
   );
 }

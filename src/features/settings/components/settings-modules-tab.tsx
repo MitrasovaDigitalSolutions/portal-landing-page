@@ -56,6 +56,18 @@ const MODULE_FIELD_NAMES: ModuleFieldName[] = [
   "modules_contact",
 ];
 
+function resolveExtraPageDescription(page: PageSummary): string {
+  if (page.is_redirect) {
+    return page.redirect_url
+      ? `Redirect ke ${page.redirect_url}`
+      : "Halaman redirect eksternal.";
+  }
+  const trimmedMeta = page.meta_title?.trim() ?? "";
+  return trimmedMeta.length > 0
+    ? trimmedMeta
+    : "Halaman khusus di navigasi website.";
+}
+
 function buildVisibilityItems(pages: PageSummary[]): VisibilityToggleItem[] {
   const coreItems: VisibilityToggleItem[] = TENANT_MODULE_DEFINITIONS.map(
     (moduleDef) => ({
@@ -73,19 +85,13 @@ function buildVisibilityItems(pages: PageSummary[]): VisibilityToggleItem[] {
         page.slug.trim().toLowerCase() !== "home" &&
         resolveModuleKeyByPageSlug(page.slug) === null
     )
-    .map((page) => {
-      const trimmedMeta = page.meta_title?.trim() ?? "";
-      return {
-        id: `page-${page.id}`,
-        fieldName: `extra_pages_active.${page.id}`,
-        label: page.title,
-        description:
-          trimmedMeta.length > 0
-            ? trimmedMeta
-            : "Halaman khusus di navigasi website.",
-        linkedPage: page,
-      };
-    });
+    .map((page) => ({
+      id: `page-${page.id}`,
+      fieldName: `extra_pages_active.${page.id}`,
+      label: page.title,
+      description: resolveExtraPageDescription(page),
+      linkedPage: page,
+    }));
 
   return [...coreItems, ...extraItems];
 }

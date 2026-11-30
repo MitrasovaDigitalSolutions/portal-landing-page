@@ -40,20 +40,56 @@ export function parseSectionPayloadJson(raw: string): ParsedPayloadResult {
   }
 }
 
-export const pageFormSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(2, "Judul halaman minimal 2 karakter.")
-    .max(150, "Judul halaman maksimal 150 karakter."),
-  slug: z.string().trim().max(50, "Slug halaman maksimal 50 karakter."),
-  meta_title: z.string().trim().max(200, "Meta title maksimal 200 karakter."),
-  meta_desc: z
-    .string()
-    .trim()
-    .max(300, "Meta description maksimal 300 karakter."),
-  is_active: z.boolean(),
-});
+export function isValidHttpUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export const pageFormSchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(2, "Judul halaman minimal 2 karakter.")
+      .max(150, "Judul halaman maksimal 150 karakter."),
+    slug: z.string().trim().max(50, "Slug halaman maksimal 50 karakter."),
+    is_redirect: z.boolean(),
+    redirect_url: z
+      .string()
+      .trim()
+      .max(2048, "URL redirect maksimal 2048 karakter."),
+    meta_title: z.string().trim().max(200, "Meta title maksimal 200 karakter."),
+    meta_desc: z
+      .string()
+      .trim()
+      .max(300, "Meta description maksimal 300 karakter."),
+    is_active: z.boolean(),
+  })
+  .superRefine((data, ctx) => {
+    if (!data.is_redirect) {
+      return;
+    }
+    if (!data.redirect_url) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["redirect_url"],
+        message: "URL tujuan redirect wajib diisi.",
+      });
+      return;
+    }
+    if (!isValidHttpUrl(data.redirect_url)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["redirect_url"],
+        message:
+          "URL redirect harus berupa URL lengkap yang diawali http:// atau https://.",
+      });
+    }
+  });
 
 export type PageFormValues = z.infer<typeof pageFormSchema>;
 

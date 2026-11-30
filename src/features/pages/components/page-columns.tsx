@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Home, Layers, Lock } from "lucide-react";
+import { ExternalLink, FileText, Home, Layers, Lock } from "lucide-react";
 import type { DataTableColumnDef } from "@/components/ui/data-table";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { PageSummary } from "@/types/cms.types";
@@ -12,6 +12,25 @@ function getSectionsCount(page: PageSummary): number {
   return Array.isArray(page.sections) ? page.sections.length : 0;
 }
 
+function renderPageIcon(page: PageSummary): React.JSX.Element {
+  if (page.slug === "home") {
+    return <Home className="size-4" />;
+  }
+  if (page.is_redirect) {
+    return <ExternalLink className="size-4" />;
+  }
+  return <FileText className="size-4" />;
+}
+
+function resolvePageSubtitle(page: PageSummary): string {
+  if (page.is_redirect) {
+    return page.redirect_url
+      ? `Redirect ke ${page.redirect_url}`
+      : "URL redirect belum diatur";
+  }
+  return page.meta_desc ?? page.meta_title ?? "Metadata SEO belum diatur";
+}
+
 export function buildPageColumns(
   onManageSections: (page: PageSummary) => void
 ): DataTableColumnDef<PageSummary>[] {
@@ -21,16 +40,11 @@ export function buildPageColumns(
       header: "Halaman",
       cell: ({ row }) => {
         const page = row.original;
-        const subtitle =
-          page.meta_desc ?? page.meta_title ?? "Metadata SEO belum diatur";
+        const subtitle = resolvePageSubtitle(page);
         return (
           <div className="flex max-w-md items-center gap-3">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-primary">
-              {page.slug === "home" ? (
-                <Home className="size-4" />
-              ) : (
-                <FileText className="size-4" />
-              )}
+              {renderPageIcon(page)}
             </div>
             <div className="min-w-0">
               <p className="truncate font-semibold text-slate-900">
@@ -60,10 +74,19 @@ export function buildPageColumns(
     },
     {
       id: "sections_count",
-      accessorFn: (row) => getSectionsCount(row),
-      header: "Section",
+      accessorFn: (row) => (row.is_redirect ? -1 : getSectionsCount(row)),
+      header: "Tipe / Section",
       meta: { headerClassName: "w-36" },
       cell: ({ row }) => {
+        if (row.original.is_redirect) {
+          return (
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+              <ExternalLink className="size-3.5" />
+              <span>Redirect</span>
+            </span>
+          );
+        }
+
         const count = getSectionsCount(row.original);
         return (
           <button

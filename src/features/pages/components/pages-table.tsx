@@ -1,6 +1,6 @@
 "use client";
 
-import { Layers, Plus } from "lucide-react";
+import { ExternalLink, Layers, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ConfirmDialog } from "@/components/portal/confirm-dialog";
@@ -74,6 +74,11 @@ export function PagesTable({ pages }: PagesTableProps): React.JSX.Element {
         enableSearch
         searchPlaceholder="Cari judul halaman, slug, atau SEO..."
         onRowClick={(row) => {
+          if (row.is_redirect) {
+            setSelectedPage(row);
+            setFormOpen(true);
+            return;
+          }
           router.push(`/pages/${row.id}`);
         }}
         filterContent={
@@ -107,16 +112,35 @@ export function PagesTable({ pages }: PagesTableProps): React.JSX.Element {
         onDelete={(item) => {
           deleteConfirm.requestDelete(item);
         }}
-        renderActions={(item) => (
-          <DataTableActionButton
-            variant="primary"
-            label="Kelola Section"
-            icon={<Layers className="size-4" />}
-            onClick={() => {
-              router.push(`/pages/${item.id}`);
-            }}
-          />
-        )}
+        renderActions={(item) => {
+          if (item.is_redirect) {
+            const targetUrl = item.redirect_url;
+            if (!targetUrl) {
+              return null;
+            }
+            return (
+              <DataTableActionButton
+                variant="view"
+                label="Buka URL Redirect"
+                icon={<ExternalLink className="size-4" />}
+                onClick={() => {
+                  window.open(targetUrl, "_blank", "noopener,noreferrer");
+                }}
+              />
+            );
+          }
+
+          return (
+            <DataTableActionButton
+              variant="primary"
+              label="Kelola Section"
+              icon={<Layers className="size-4" />}
+              onClick={() => {
+                router.push(`/pages/${item.id}`);
+              }}
+            />
+          );
+        }}
         emptyTitle="Belum ada halaman"
         emptyDescription="Tambahkan halaman dan susun konten section untuk tenant ini."
       />

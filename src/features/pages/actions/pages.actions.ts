@@ -27,11 +27,15 @@ function buildPagePayload(
   const resolvedSlug = isHomeLocked
     ? "home"
     : slugifyPageInput(values.slug) || slugifyPageInput(values.title);
+  const isRedirect = isHomeLocked ? false : values.is_redirect;
+  const redirectUrl = isRedirect ? values.redirect_url.trim() || null : null;
 
   return {
     title: values.title.trim(),
-    meta_title: values.meta_title.trim() || null,
-    meta_desc: values.meta_desc.trim() || null,
+    is_redirect: isRedirect,
+    redirect_url: redirectUrl,
+    meta_title: isRedirect ? null : values.meta_title.trim() || null,
+    meta_desc: isRedirect ? null : values.meta_desc.trim() || null,
     is_active: values.is_active,
     ...(resolvedSlug ? { slug: resolvedSlug } : {}),
   };

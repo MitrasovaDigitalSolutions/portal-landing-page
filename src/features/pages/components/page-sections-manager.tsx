@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { deleteSectionAction } from "@/features/pages/actions/pages.actions";
 import { PageFormDialog } from "@/features/pages/components/page-form-dialog";
+import { PageRedirectNoticeCard } from "@/features/pages/components/page-redirect-notice-card";
 import { PageSectionCard } from "@/features/pages/components/page-section-card";
 import { PageSectionsHeader } from "@/features/pages/components/page-sections-header";
 import { useSectionTypes } from "@/features/pages/hooks/use-section-types";
@@ -49,6 +50,58 @@ export function PageSectionsManager({
     },
   });
 
+  let bodyContent: React.JSX.Element;
+  if (page.is_redirect) {
+    bodyContent = (
+      <PageRedirectNoticeCard
+        page={page}
+        onEditPage={() => {
+          setPageDialogOpen(true);
+        }}
+      />
+    );
+  } else if (sortedSections.length > 0) {
+    bodyContent = (
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {sortedSections.map((section) => (
+          <PageSectionCard
+            key={section.id}
+            pageId={page.id}
+            section={section}
+            sectionTypes={sectionTypes}
+            onDelete={(target) => {
+              deleteConfirm.requestDelete(target);
+            }}
+          />
+        ))}
+      </div>
+    );
+  } else {
+    bodyContent = (
+      <Card className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center">
+        <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+          <Layers className="size-5" />
+        </div>
+        <p className="text-sm font-bold text-slate-800">
+          Belum ada section pada halaman ini
+        </p>
+        <p className="max-w-sm text-xs text-slate-500">
+          Tambahkan section seperti hero, sejarah, visi-misi, atau cta untuk
+          menyusun konten halaman ini.
+        </p>
+        <Button
+          size="sm"
+          nativeButton={false}
+          render={<Link href={`/pages/${page.id}/sections/create`} />}
+          className="mt-2 gap-1.5 rounded-xl text-xs font-semibold"
+        >
+          <Plus className="size-4" />
+          <span>Tambah Section Pertama</span>
+        </Button>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <PageSectionsHeader
@@ -58,43 +111,7 @@ export function PageSectionsManager({
         }}
       />
 
-      {sortedSections.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {sortedSections.map((section) => (
-            <PageSectionCard
-              key={section.id}
-              pageId={page.id}
-              section={section}
-              sectionTypes={sectionTypes}
-              onDelete={(target) => {
-                deleteConfirm.requestDelete(target);
-              }}
-            />
-          ))}
-        </div>
-      ) : (
-        <Card className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center">
-          <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-            <Layers className="size-5" />
-          </div>
-          <p className="text-sm font-bold text-slate-800">
-            Belum ada section pada halaman ini
-          </p>
-          <p className="max-w-sm text-xs text-slate-500">
-            Tambahkan section seperti hero, sejarah, visi-misi, atau cta untuk
-            menyusun konten halaman ini.
-          </p>
-          <Button
-            size="sm"
-            nativeButton={false}
-            render={<Link href={`/pages/${page.id}/sections/create`} />}
-            className="mt-2 gap-1.5 rounded-xl text-xs font-semibold"
-          >
-            <Plus className="size-4" />
-            <span>Tambah Section Pertama</span>
-          </Button>
-        </Card>
-      )}
+      {bodyContent}
 
       <PageFormDialog
         page={page}
