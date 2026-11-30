@@ -64,10 +64,10 @@ export function FormFileUpload<T extends FieldValues>({
       {!fileName ? (
         <label
           htmlFor={name}
-          className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60 p-5 transition-colors hover:border-primary/50 hover:bg-slate-100/50"
+          className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 p-5 transition-colors hover:border-primary/50 hover:bg-slate-100/50 dark:hover:bg-slate-800"
         >
           <Upload className="size-6 text-slate-400" />
-          <span className="mt-2 text-xs font-semibold text-slate-700">
+          <span className="mt-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
             Pilih dokumen / gambar lampiran
           </span>
           <span className="mt-0.5 text-[11px] text-slate-400">
@@ -82,10 +82,10 @@ export function FormFileUpload<T extends FieldValues>({
           />
         </label>
       ) : (
-        <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+        <div className="flex items-center justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-4 py-3">
           <div className="flex items-center gap-2.5 overflow-hidden">
             <FileText className="size-5 shrink-0 text-primary" />
-            <span className="truncate text-xs font-medium text-slate-800">
+            <span className="truncate text-xs font-medium text-slate-800 dark:text-slate-200">
               {fileName}
             </span>
           </div>

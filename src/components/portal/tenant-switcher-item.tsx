@@ -28,7 +28,7 @@ export function TenantSwitcherItem({
         "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left transition-colors disabled:opacity-50",
         isSelected
           ? "bg-primary/8 text-primary"
-          : "text-slate-700 hover:bg-slate-100/80"
+          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800"
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col">
@@ -51,7 +51,7 @@ export function TenantSwitcherItem({
             "inline-flex h-4 items-center rounded px-1.5 text-[10px] font-medium capitalize",
             isSelected
               ? "bg-primary/15 text-primary"
-              : "bg-slate-100 text-slate-500"
+              : "bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400"
           )}
         >
           {site.role}

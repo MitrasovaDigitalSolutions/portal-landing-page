@@ -36,8 +36,8 @@ export function MediaCard({
   const usageCount = item.usage.length;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition-all hover:border-primary/40 hover:shadow-md">
-      <div className="relative aspect-4/3 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-2xs transition-all hover:border-primary/40 hover:shadow-md">
+      <div className="relative aspect-4/3 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/80">
         <button
           type="button"
           onClick={() => {
@@ -77,18 +77,18 @@ export function MediaCard({
           onClick={() => {
             onDetail(item);
           }}
-          className="truncate text-left text-xs font-bold text-slate-900 transition-colors hover:text-primary"
+          className="truncate text-left text-xs font-bold text-slate-900 dark:text-slate-100 transition-colors hover:text-primary"
           title={item.path}
         >
           {filename}
         </button>
 
-        <p className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
+        <p className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
           <span>{formatMediaSize(item.size)}</span>
           <span className="truncate">{formatDateId(item.modified_at)}</span>
         </p>
 
-        <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5">
+        <div className="mt-3 flex items-center gap-1 border-t border-slate-100 dark:border-slate-800/80 pt-2.5">
           <Button
             type="button"
             variant="outline"
@@ -110,7 +110,7 @@ export function MediaCard({
             onClick={() => {
               onDetail(item);
             }}
-            className="size-7 rounded-lg text-slate-600"
+            className="size-7 rounded-lg text-slate-600 dark:text-slate-400"
           >
             <Info className="size-3.5" />
           </Button>
@@ -123,7 +123,7 @@ export function MediaCard({
             onClick={() => {
               onCopyUrl(item);
             }}
-            className="size-7 rounded-lg text-slate-600"
+            className="size-7 rounded-lg text-slate-600 dark:text-slate-400"
           >
             <Copy className="size-3.5" />
           </Button>
@@ -136,7 +136,7 @@ export function MediaCard({
             onClick={() => {
               onDelete(item);
             }}
-            className="size-7 rounded-lg text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+            className="size-7 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300"
           >
             <Trash2 className="size-3.5" />
           </Button>

@@ -60,13 +60,13 @@ export function MediaDeleteDialog({
       {item ? (
         <div className="space-y-4">
           <div className="flex items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
               <AlertTriangle className="size-5" />
             </div>
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               {isInUse ? (
                 <>
-                  File <span className="font-semibold text-slate-900">{filename}</span>{" "}
+                  File <span className="font-semibold text-slate-900 dark:text-slate-100">{filename}</span>{" "}
                   masih dipakai pada {item.usage.length} konten. Jika ingin
                   memperbarui gambar tanpa merusak halaman, gunakan{" "}
                   <span className="font-semibold text-primary">Ganti Gambar</span>.
@@ -74,7 +74,7 @@ export function MediaDeleteDialog({
               ) : (
                 <>
                   Yakin ingin menghapus{" "}
-                  <span className="font-semibold text-slate-900">{filename}</span>{" "}
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">{filename}</span>{" "}
                   dari storage? Tindakan ini tidak dapat dibatalkan.
                 </>
               )}
@@ -83,8 +83,8 @@ export function MediaDeleteDialog({
 
           {isInUse ? (
             <>
-              <Scrollable className="max-h-36 rounded-xl border border-rose-200/70 bg-rose-50/40 p-2.5">
-                <ul className="space-y-1.5 text-[11px] text-slate-700">
+              <Scrollable className="max-h-36 rounded-xl border border-rose-200/70 dark:border-rose-800/60 bg-rose-50/40 dark:bg-rose-950/40 p-2.5">
+                <ul className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                   {item.usage.map((ref, idx) => (
                     <li key={`${ref.type}-${ref.id}-${ref.field}-${idx}`}>
                       <span className="font-semibold">
@@ -97,7 +97,7 @@ export function MediaDeleteDialog({
                 </ul>
               </Scrollable>
 
-              <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs text-slate-700">
+              <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-3 text-xs text-slate-700 dark:text-slate-300">
                 <input
                   type="checkbox"
                   checked={confirmForce}
@@ -114,7 +114,7 @@ export function MediaDeleteDialog({
             </>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
             <Button
               type="button"
               variant="outline"

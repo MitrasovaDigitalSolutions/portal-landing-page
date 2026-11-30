@@ -15,16 +15,16 @@ export function PageRedirectNoticeCard({
   onEditPage,
 }: PageRedirectNoticeCardProps): React.JSX.Element {
   return (
-    <Card className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/40 px-6 py-12 text-center">
-      <div className="flex size-12 items-center justify-center rounded-2xl border border-amber-200 bg-white text-amber-600 shadow-xs">
+    <Card className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/40 px-6 py-12 text-center">
+      <div className="flex size-12 items-center justify-center rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-white dark:bg-card text-amber-600 dark:text-amber-400 shadow-xs">
         <ExternalLink className="size-5" />
       </div>
 
       <div className="space-y-1">
-        <p className="text-sm font-bold text-slate-900">
+        <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
           Mode Halaman Redirect Aktif
         </p>
-        <p className="max-w-md text-xs leading-relaxed text-slate-600">
+        <p className="max-w-md text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           Halaman ini hanya mengarahkan pengunjung ke URL eksternal sehingga
           tidak memiliki konten section.
         </p>
@@ -35,7 +35,7 @@ export function PageRedirectNoticeCard({
           href={page.redirect_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-amber-800 transition-colors hover:border-amber-300 hover:bg-amber-50"
+          className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-white dark:bg-card px-3 py-1.5 font-mono text-xs font-medium text-amber-800 dark:text-amber-200 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50"
         >
           <span className="truncate">{page.redirect_url}</span>
           <ExternalLink className="size-3.5 shrink-0" />
@@ -64,7 +64,7 @@ export function PageRedirectNoticeCard({
                 rel="noopener noreferrer"
               />
             }
-            className="h-9 gap-1.5 rounded-xl border-slate-200 bg-white px-3.5 text-xs font-semibold"
+            className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3.5 text-xs font-semibold"
           >
             <ExternalLink className="size-3.5" />
             <span>Buka URL Tujuan</span>

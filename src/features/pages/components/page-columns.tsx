@@ -43,14 +43,14 @@ export function buildPageColumns(
         const subtitle = resolvePageSubtitle(page);
         return (
           <div className="flex max-w-md items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-primary">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-primary">
               {renderPageIcon(page)}
             </div>
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {page.title}
               </p>
-              <p className="truncate text-[11px] text-slate-500">{subtitle}</p>
+              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{subtitle}</p>
             </div>
           </div>
         );
@@ -65,7 +65,7 @@ export function buildPageColumns(
         const isHome = page.slug === "home";
         const routeLabel = isHome ? "/" : `/${page.slug}`;
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
             {isHome ? <Lock className="size-3 text-slate-400" /> : null}
             <span>{routeLabel}</span>
           </span>
@@ -80,7 +80,7 @@ export function buildPageColumns(
       cell: ({ row }) => {
         if (row.original.is_redirect) {
           return (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
               <ExternalLink className="size-3.5" />
               <span>Redirect</span>
             </span>
@@ -95,7 +95,7 @@ export function buildPageColumns(
               event.stopPropagation();
               onManageSections(row.original);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
           >
             <Layers className="size-3.5 text-primary" />
             <span>{count} section</span>

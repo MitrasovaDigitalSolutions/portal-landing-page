@@ -1,8 +1,18 @@
 "use client";
 
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  type ReactNode,
+} from "react";
 import type { TenantModulesState } from "@/config/modules";
 import type { AuthSiteSummary } from "@/types/auth.types";
+import {
+  generateBrandCssVariables,
+  resolveSiteBrandColor,
+} from "@/utils/color";
 
 export interface TenantContextValue {
   activeSite: AuthSiteSummary | null;
@@ -30,6 +40,26 @@ export function TenantProvider({
   value,
   children,
 }: TenantProviderProps): React.JSX.Element {
+  const brandColor = value.brandColor;
+  const activeSiteSlug = value.activeSite?.slug;
+
+  useEffect(() => {
+    const resolvedColor = resolveSiteBrandColor(brandColor, activeSiteSlug);
+    const brandVars = generateBrandCssVariables(resolvedColor);
+    const rootStyle = document.documentElement.style;
+    const entries = Object.entries(brandVars) as [string, string][];
+
+    for (const [key, val] of entries) {
+      rootStyle.setProperty(key, val);
+    }
+
+    return () => {
+      for (const [key] of entries) {
+        rootStyle.removeProperty(key);
+      }
+    };
+  }, [brandColor, activeSiteSlug]);
+
   const memoizedValue = useMemo<TenantContextValue>(() => value, [value]);
   return (
     <TenantContext.Provider value={memoizedValue}>

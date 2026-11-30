@@ -23,7 +23,7 @@ export function BrandColorField(): React.JSX.Element {
 
   return (
     <div className="space-y-1.5">
-      <span className="block text-xs font-semibold text-slate-700">
+      <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
         Warna Tema Utama (Brand Color)
       </span>
       <div className="flex flex-wrap items-center gap-2.5">
@@ -34,7 +34,7 @@ export function BrandColorField(): React.JSX.Element {
           onChange={(event) => {
             setValue("brand_color", event.target.value, { shouldDirty: true });
           }}
-          className="h-10 w-12 shrink-0 cursor-pointer rounded-xl border border-slate-200 bg-white p-1"
+          className="h-10 w-12 shrink-0 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-1"
         />
         <FormInput<SettingsFormValues>
           name="brand_color"
@@ -62,7 +62,7 @@ export function BrandColorField(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <p className="text-[11px] text-slate-500">
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">
         Menentukan warna aksen utama pada website publik tenant ini.
       </p>
     </div>

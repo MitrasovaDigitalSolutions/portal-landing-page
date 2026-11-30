@@ -59,12 +59,12 @@ export function ServiceEditorMainFields({
 
   return (
     <div className="space-y-5">
-      <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-        <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-sm font-bold text-slate-900">
+      <section className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs">
+        <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Informasi Utama & Keunggulan
           </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             Identitas inti produk/layanan beserta poin nilai tambah yang langsung tampil pada kartu dan rincian.
           </p>
         </div>
@@ -92,12 +92,12 @@ export function ServiceEditorMainFields({
         />
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-        <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-sm font-bold text-slate-900">
+      <section className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs">
+        <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Foto Utama & Galeri Layanan
           </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             Foto thumbnail tampil pada kartu katalog; galeri tambahan ditampilkan pada halaman detail layanan.
           </p>
         </div>

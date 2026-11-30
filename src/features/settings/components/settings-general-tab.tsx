@@ -36,7 +36,7 @@ export function SettingsGeneralTab({
           initialUrl={logoUrl}
           accept="image/png,image/jpeg,image/webp,image/svg+xml"
           maxSizeMB={5}
-          previewClassName="h-32 bg-white"
+          previewClassName="h-32 bg-white dark:bg-card"
           helperText="Format JPG, PNG, WebP, atau SVG (maks. 5 MB). Disimpan saat klik Simpan Semua Pengaturan."
         />
       </div>

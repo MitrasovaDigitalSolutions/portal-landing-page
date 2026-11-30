@@ -45,10 +45,10 @@ export function SettingsForm({
         onSubmit={(event) => {
           void onSubmit(event);
         }}
-        className="space-y-6 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
+        className="space-y-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs sm:p-6"
       >
         <Tabs defaultValue="general" className="space-y-5">
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 sm:w-fit">
+          <TabsList className="no-scrollbar h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-slate-100/80 p-1 sm:w-fit sm:flex-wrap dark:border-slate-800 dark:bg-slate-800/80">
             <TabsTrigger value="general" className="gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold">
               <Building2 className="size-3.5" />
               <span>Identitas & Branding</span>
@@ -100,7 +100,7 @@ export function SettingsForm({
           </TabsContent>
         </Tabs>
 
-        <div className="flex items-center justify-end border-t border-slate-100 pt-4">
+        <div className="flex items-center justify-end border-t border-slate-100 dark:border-slate-800/80 pt-4">
           <Button
             type="submit"
             disabled={isSaving}

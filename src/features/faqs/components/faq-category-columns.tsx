@@ -11,7 +11,7 @@ export function buildFaqCategoryColumns(): DataTableColumnDef<FaqCategory>[] {
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),
@@ -20,7 +20,7 @@ export function buildFaqCategoryColumns(): DataTableColumnDef<FaqCategory>[] {
       accessorKey: "name",
       header: "Nama Kategori FAQ",
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-900">
+        <span className="font-semibold text-slate-900 dark:text-slate-100">
           {row.original.name}
         </span>
       ),
@@ -29,7 +29,7 @@ export function buildFaqCategoryColumns(): DataTableColumnDef<FaqCategory>[] {
       accessorKey: "slug",
       header: "Slug",
       cell: ({ row }) => (
-        <code className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+        <code className="rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] text-slate-600 dark:text-slate-400">
           {row.original.slug}
         </code>
       ),

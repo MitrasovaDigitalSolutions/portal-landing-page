@@ -40,7 +40,7 @@ export function PortalNavList({
           <div
             key={group.key}
             className={cn(
-              rail && groupIdx > 0 && "border-t border-slate-100 pt-1"
+              rail && groupIdx > 0 && "border-t border-slate-100 dark:border-slate-800/80 pt-1"
             )}
           >
             {group.label !== null && !rail ? (

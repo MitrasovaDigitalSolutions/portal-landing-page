@@ -29,18 +29,18 @@ export function buildPortfolioColumns(
                 alt={item.title}
                 width={40}
                 height={40}
-                className="size-10 shrink-0 rounded-xl border border-slate-200 object-cover"
+                className="size-10 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 object-cover"
               />
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
                 <Briefcase className="size-4" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.title}
               </p>
-              <p className="truncate text-[11px] text-slate-500">
+              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                 {item.client_name ?? "Klien Internal"}
               </p>
             </div>
@@ -63,7 +63,7 @@ export function buildPortfolioColumns(
     {
       accessorKey: "completion_date",
       header: "Selesai",
-      meta: { cellClassName: "whitespace-nowrap text-slate-500" },
+      meta: { cellClassName: "whitespace-nowrap text-slate-500 dark:text-slate-400" },
       cell: ({ row }) => (
         <span>
           {row.original.completion_date

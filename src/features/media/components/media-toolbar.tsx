@@ -46,8 +46,8 @@ export function MediaToolbar({
   ];
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100/80 p-1">
+    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 p-1">
         {filterTabs.map((tab) => {
           const active = usageFilter === tab.key;
           return (
@@ -60,8 +60,8 @@ export function MediaToolbar({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                 active
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white dark:bg-card text-slate-900 dark:text-slate-100 shadow-2xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               )}
             >
               <span>{tab.label}</span>
@@ -70,7 +70,7 @@ export function MediaToolbar({
                   "rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
                   active
                     ? "bg-primary/10 text-primary"
-                    : "bg-slate-200/70 text-slate-600"
+                    : "bg-slate-200/70 dark:bg-slate-700/80 text-slate-600 dark:text-slate-400"
                 )}
               >
                 {tab.count}
@@ -111,14 +111,14 @@ export function MediaToolbar({
                 onSearchChange("");
               }}
               aria-label="Hapus pencarian"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
             >
               <X className="size-3.5" />
             </button>
           ) : null}
         </div>
 
-        <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50/70 p-0.5">
+        <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-0.5">
           <button
             type="button"
             aria-label="Tampilan grid"
@@ -128,8 +128,8 @@ export function MediaToolbar({
             className={cn(
               "rounded-lg p-1.5 transition-colors",
               viewMode === "grid"
-                ? "bg-white text-primary shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
+                ? "bg-white dark:bg-card text-primary shadow-2xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
             )}
           >
             <LayoutGrid className="size-4" />
@@ -143,8 +143,8 @@ export function MediaToolbar({
             className={cn(
               "rounded-lg p-1.5 transition-colors",
               viewMode === "list"
-                ? "bg-white text-primary shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
+                ? "bg-white dark:bg-card text-primary shadow-2xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
             )}
           >
             <List className="size-4" />

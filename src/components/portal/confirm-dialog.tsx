@@ -34,13 +34,13 @@ export function ConfirmDialog({
     >
       <div className="space-y-4">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
             <AlertTriangle className="size-5" />
           </div>
-          <p className="text-xs leading-relaxed text-slate-600">{description}</p>
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+        <div className="flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
           <Button
             type="button"
             variant="outline"

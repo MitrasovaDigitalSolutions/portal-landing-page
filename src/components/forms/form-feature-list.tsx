@@ -49,11 +49,11 @@ export function FormFeatureList<T extends FieldValues>({
     <div className={cn("space-y-1.5", containerClassName)}>
       {label ? (
         <div className="flex items-center justify-between gap-2">
-          <label className="block text-xs font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
             <span>{label}</span>
             {required ? <span className="ml-0.5 text-rose-500">*</span> : null}
           </label>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+          <span className="rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
             {items.length} poin
           </span>
         </div>
@@ -72,7 +72,7 @@ export function FormFeatureList<T extends FieldValues>({
         <p
           className={cn(
             "text-[11px]",
-            hasError ? "font-medium text-rose-500" : "text-slate-500"
+            hasError ? "font-medium text-rose-500" : "text-slate-500 dark:text-slate-400"
           )}
         >
           {captionText}

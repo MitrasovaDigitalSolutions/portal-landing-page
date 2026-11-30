@@ -156,7 +156,7 @@ export function MapPickerCanvas({
   return (
     <div
       ref={containerRef}
-      className={cn("z-0 w-full bg-slate-100", heightClassName)}
+      className={cn("z-0 w-full bg-slate-100 dark:bg-slate-800/80", heightClassName)}
       aria-label="Peta interaktif pemilihan lokasi"
     />
   );

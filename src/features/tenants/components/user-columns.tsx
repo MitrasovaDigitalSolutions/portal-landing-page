@@ -18,10 +18,10 @@ export function buildUserColumns(): DataTableColumnDef<ManagedUser>[] {
               {item.name.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.name}
               </p>
-              <p className="truncate text-[11px] text-slate-500">
+              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                 {item.email}
               </p>
             </div>

@@ -22,12 +22,12 @@ export function PortalMobileSidebar({
 
   return (
     <Sheet open={isMobileOpen} onOpenChange={setMobileOpen}>
-      <SheetContent side="left" className="flex w-60 flex-col gap-0 bg-white p-0">
-        <SheetHeader className="flex h-14 flex-row items-center gap-2.5 border-b border-slate-100 px-4 text-left">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-white">
+      <SheetContent side="left" className="flex w-60 flex-col gap-0 bg-white dark:bg-card p-0">
+        <SheetHeader className="flex h-14 flex-row items-center gap-2.5 border-b border-slate-100 dark:border-slate-800/80 px-4 text-left">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-primary-solid text-white">
             <Landmark className="size-4" />
           </span>
-          <SheetTitle className="truncate text-sm font-bold text-slate-900">
+          <SheetTitle className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
             {brandName}
           </SheetTitle>
         </SheetHeader>

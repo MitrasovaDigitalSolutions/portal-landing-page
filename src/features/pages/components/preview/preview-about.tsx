@@ -32,7 +32,7 @@ export function PreviewAbout({
   const hasTwoColumns = !compact && Boolean(imageSrc);
 
   return (
-    <div className={cn("bg-white", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-white dark:bg-card", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div
         className={cn(
           "grid items-center gap-8",
@@ -49,7 +49,7 @@ export function PreviewAbout({
 
           <h2
             className={cn(
-              "font-extrabold tracking-tight text-slate-900",
+              "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
               compact ? "text-2xl" : "text-3xl"
             )}
           >
@@ -57,7 +57,7 @@ export function PreviewAbout({
           </h2>
 
           {paragraphs.length > 0 ? (
-            <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
+            <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
@@ -74,15 +74,15 @@ export function PreviewAbout({
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white to-sky-50/50 p-4 shadow-2xs"
+                  className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white dark:via-card to-sky-50/50 p-4 shadow-2xs"
                 >
                   <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Award className="size-4" />
                   </div>
-                  <p className="mt-3 text-xl font-extrabold text-slate-900 tabular-nums">
+                  <p className="mt-3 text-xl font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
                     {asString(stat.value, "-")}
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-600">
+                  <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
                     {asString(stat.label, "-")}
                   </p>
                 </div>
@@ -94,7 +94,7 @@ export function PreviewAbout({
         {imageSrc ? (
           <div
             className={cn(
-              "relative aspect-16/10 overflow-hidden rounded-2xl border-4 border-white bg-slate-100 shadow-lg",
+              "relative aspect-16/10 overflow-hidden rounded-2xl border-4 border-white bg-slate-100 dark:bg-slate-800/80 shadow-lg",
               hasTwoColumns && "col-span-6"
             )}
           >

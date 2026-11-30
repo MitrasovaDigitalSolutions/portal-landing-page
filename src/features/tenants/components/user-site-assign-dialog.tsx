@@ -99,7 +99,7 @@ export function UserSiteAssignDialog({
             onSubmit={(event) => {
               void handleAssign(event);
             }}
-            className="space-y-4 border-t border-slate-100 pt-4"
+            className="space-y-4 border-t border-slate-100 dark:border-slate-800/80 pt-4"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <FormInputOption<AssignUserSiteValues>

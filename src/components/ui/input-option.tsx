@@ -36,9 +36,9 @@ export interface InputOptionProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<InputOptionProps["size"]>, string> = {
-  sm: "h-9 px-3 text-xs",
-  md: "h-10 px-3.5 text-xs",
-  lg: "h-11 px-4 text-sm",
+  sm: "h-9 px-3 text-base sm:text-xs",
+  md: "h-10 px-3.5 text-base sm:text-xs",
+  lg: "h-11 px-4 text-base sm:text-sm",
 };
 
 interface InputOptionDropdownProps {
@@ -79,7 +79,7 @@ function InputOptionDropdown({
   let listContent: React.ReactNode;
   if (loading) {
     listContent = (
-      <div className="flex items-center justify-center gap-2 px-3 py-6 text-xs text-slate-500">
+      <div className="flex items-center justify-center gap-2 px-3 py-6 text-xs text-slate-500 dark:text-slate-400">
         <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
         <span>{loadingText}</span>
       </div>
@@ -109,7 +109,7 @@ function InputOptionDropdown({
                 "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors outline-none",
                 opt.disabled
                   ? "cursor-not-allowed opacity-45"
-                  : "cursor-pointer hover:bg-slate-100/80",
+                  : "cursor-pointer hover:bg-slate-100/80 dark:hover:bg-slate-800",
                 isSelected &&
                   "bg-primary/10 font-semibold text-primary hover:bg-primary/15"
               )}
@@ -141,7 +141,7 @@ function InputOptionDropdown({
   return (
     <div className="flex flex-col">
       {showSearch && (
-        <div className="border-b border-slate-100 p-2">
+        <div className="border-b border-slate-100 dark:border-slate-800/80 p-2">
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
@@ -151,7 +151,7 @@ function InputOptionDropdown({
                 onSearchChange(e.target.value);
               }}
               placeholder={searchPlaceholder}
-              className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50/70 pr-7 pl-8 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/70 pr-7 pl-8 text-base text-slate-800 outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15 sm:h-8 sm:text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
             />
             {search.length > 0 && (
               <button
@@ -160,7 +160,7 @@ function InputOptionDropdown({
                   onSearchChange("");
                 }}
                 aria-label="Hapus pencarian"
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-700 hover:text-slate-600"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -233,11 +233,11 @@ export function InputOption({
               data-invalid={invalid ? "true" : undefined}
               data-open={open || undefined}
               className={cn(
-                "flex w-full items-center justify-between gap-2 border border-slate-200 bg-white font-normal text-slate-800 transition-all outline-none select-none",
-                "hover:border-slate-300 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20",
+                "flex w-full items-center justify-between gap-2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-card font-normal text-slate-800 dark:text-slate-200 transition-all outline-none select-none",
+                "hover:border-slate-300 dark:hover:border-slate-700 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20",
                 "data-[open]:border-primary data-[open]:ring-3 data-[open]:ring-primary/20",
                 "data-[invalid=true]:border-rose-500 data-[invalid=true]:ring-3 data-[invalid=true]:ring-rose-500/20",
-                "disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60",
+                "disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-slate-800/50 disabled:opacity-60",
                 variant === "pill" ? "rounded-full" : "rounded-xl",
                 SIZE_CLASSES[size],
                 className
@@ -250,7 +250,7 @@ export function InputOption({
               <span className="shrink-0 text-slate-400">{leftIcon}</span>
             )}
             {selectedOption ? (
-              <span className="flex min-w-0 items-center gap-1.5 truncate font-medium text-slate-800">
+              <span className="flex min-w-0 items-center gap-1.5 truncate font-medium text-slate-800 dark:text-slate-200">
                 {selectedOption.icon && (
                   <span className="shrink-0">{selectedOption.icon}</span>
                 )}
@@ -267,7 +267,7 @@ export function InputOption({
                 tabIndex={-1}
                 aria-label="Hapus pilihan"
                 onClick={handleClear}
-                className="rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-full p-0.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600"
               >
                 <X className="h-3.5 w-3.5" />
               </span>
@@ -282,7 +282,7 @@ export function InputOption({
         </PopoverTrigger>
 
         <PopoverContent
-          className="w-(--anchor-width) min-w-[200px] overflow-hidden p-0"
+          className="w-(--anchor-width) max-w-[calc(100vw-2rem)] min-w-[min(200px,calc(100vw-2rem))] overflow-hidden p-0"
           align="start"
         >
           <InputOptionDropdown

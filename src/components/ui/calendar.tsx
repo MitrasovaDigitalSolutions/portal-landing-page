@@ -45,10 +45,10 @@ function CalendarDropdown({
       value={value !== undefined ? String(value) : undefined}
       onValueChange={handleValueChange}
     >
-      <SelectTrigger className="relative z-10 flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 transition-colors select-none hover:border-primary/40 hover:bg-primary/5 hover:text-primary">
+      <SelectTrigger className="relative z-10 flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-2 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors select-none hover:border-primary/40 hover:bg-primary/5 hover:text-primary">
         <SelectValue>{selectedOption?.label}</SelectValue>
       </SelectTrigger>
-      <SelectContent className="z-[120] max-h-[280px] rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+      <SelectContent className="z-[120] max-h-[280px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-1 shadow-lg">
         {options?.map((option) => (
           <SelectItem
             key={option.value}
@@ -102,10 +102,10 @@ function CalendarDayButton({
         "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 text-xs font-medium leading-none",
         "group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-primary group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-primary/20",
         "hover:bg-primary/10 hover:text-primary",
-        "data-[selected-single=true]:bg-primary data-[selected-single=true]:font-semibold data-[selected-single=true]:text-primary-foreground hover:data-[selected-single=true]:bg-primary/90 hover:data-[selected-single=true]:text-primary-foreground",
-        "data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground",
+        "data-[selected-single=true]:bg-primary-solid data-[selected-single=true]:font-semibold data-[selected-single=true]:text-white hover:data-[selected-single=true]:bg-primary/90 hover:data-[selected-single=true]:text-white",
+        "data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary-solid data-[range-start=true]:text-white",
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-primary/10 data-[range-middle=true]:text-primary",
-        "data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground",
+        "data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary-solid data-[range-end=true]:text-white",
         "[&>span]:text-xs [&>span]:opacity-70",
         defaultClassNames.day,
         className
@@ -150,7 +150,7 @@ export function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar bg-white p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)]",
+        "group/calendar bg-white dark:bg-card p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)]",
         className
       )}
       captionLayout={captionLayout}
@@ -198,7 +198,7 @@ export function Calendar({
           defaultClassNames.dropdown
         ),
         caption_label: cn(
-          "text-xs font-semibold text-slate-800 select-none",
+          "text-xs font-semibold text-slate-800 dark:text-slate-200 select-none",
           defaultClassNames.caption_label
         ),
         weekdays: cn("flex", defaultClassNames.weekdays),

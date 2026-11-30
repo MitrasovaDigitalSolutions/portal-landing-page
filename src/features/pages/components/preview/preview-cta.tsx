@@ -22,10 +22,10 @@ export function PreviewCta({
   );
 
   return (
-    <div className={cn("bg-white", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-white dark:bg-card", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div
         className={cn(
-          "relative overflow-hidden rounded-3xl bg-primary text-white shadow-xl",
+          "relative overflow-hidden rounded-3xl bg-primary-solid text-white shadow-xl",
           compact ? "px-6 py-8" : "px-10 py-12"
         )}
       >
@@ -59,7 +59,7 @@ export function PreviewCta({
             </p>
           </div>
 
-          <span className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-primary shadow-lg">
+          <span className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white dark:bg-card px-6 text-sm font-bold text-primary shadow-lg">
             <span>{buttonLabel}</span>
             <ArrowRight className="size-4" />
           </span>

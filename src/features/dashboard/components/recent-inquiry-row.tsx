@@ -10,15 +10,15 @@ export function RecentInquiryRow({
   inquiry,
 }: RecentInquiryRowProps): React.JSX.Element {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs transition-colors hover:bg-slate-50/70">
+    <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/80">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="truncate font-bold text-slate-900">
+          <span className="truncate font-bold text-slate-900 dark:text-slate-100">
             {inquiry.name}
           </span>
           <span className="text-[11px] text-slate-400">{inquiry.phone}</span>
         </div>
-        <p className="mt-0.5 truncate text-[11px] text-slate-500">
+        <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
           {inquiry.subject ?? "Konsultasi Layanan"}
         </p>
       </div>

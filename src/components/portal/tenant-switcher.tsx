@@ -29,7 +29,7 @@ export function TenantSwitcher(): React.JSX.Element {
 
   if (availableSites.length === 0) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-500">
+      <div className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400">
         <Building2 className="size-3.5 shrink-0" />
         <span>Belum ada tenant</span>
         {isSuperadmin ? (
@@ -90,7 +90,7 @@ export function TenantSwitcher(): React.JSX.Element {
             variant="outline"
             size="sm"
             disabled={isPending}
-            className="h-8 max-w-[230px] justify-between gap-2 rounded-lg border-slate-200 bg-white px-2 text-xs shadow-2xs hover:bg-slate-50"
+            className="h-9 max-w-[155px] justify-between gap-2 rounded-lg border-slate-200 bg-white px-2 text-xs shadow-2xs hover:bg-slate-50 sm:h-8 sm:max-w-[230px] dark:border-slate-800 dark:bg-card dark:hover:bg-slate-800/80"
           />
         }
       >
@@ -102,7 +102,7 @@ export function TenantSwitcher(): React.JSX.Element {
               <Building2 className="size-3" />
             )}
           </span>
-          <span className="truncate font-semibold text-slate-800">
+          <span className="truncate font-semibold text-slate-800 dark:text-slate-200">
             {activeSite?.name ?? "Pilih Tenant"}
           </span>
         </span>
@@ -113,11 +113,11 @@ export function TenantSwitcher(): React.JSX.Element {
         {availableSites.length > 4 ? (
           <TenantSwitcherSearch value={search} onChange={setSearch} />
         ) : (
-          <div className="flex items-center justify-between border-b border-slate-100 px-2.5 py-1.5">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 px-2.5 py-1.5">
             <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
               Pilih Tenant
             </span>
-            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+            <span className="rounded bg-slate-100 dark:bg-slate-800/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
               {availableSites.length}
             </span>
           </div>
@@ -144,13 +144,13 @@ export function TenantSwitcher(): React.JSX.Element {
         </Scrollable>
 
         {isSuperadmin ? (
-          <div className="border-t border-slate-100 p-1">
+          <div className="border-t border-slate-100 dark:border-slate-800/80 p-1">
             <Link
               href="/users?tab=sites"
               onClick={() => {
                 setOpen(false);
               }}
-              className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-primary"
+              className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary"
             >
               <Globe className="size-3.5 text-primary" />
               <span>Kelola Semua Tenant</span>

@@ -29,12 +29,12 @@ export function ArticleEditorSidebar({
   ];
 
   return (
-    <aside className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs xl:sticky xl:top-20">
-      <div className="border-b border-slate-100 pb-3">
-        <h2 className="text-sm font-bold text-slate-900">
+    <aside className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs xl:sticky xl:top-20">
+      <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
           Pengaturan Publikasi
         </h2>
-        <p className="mt-0.5 text-[11px] text-slate-500">
+        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
           Atur kategori, tanggal terbit, SEO slug, dan gambar sampul.
         </p>
       </div>

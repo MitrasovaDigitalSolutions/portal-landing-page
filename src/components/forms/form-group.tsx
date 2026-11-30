@@ -19,14 +19,14 @@ export function FormGroup({
   return (
     <fieldset
       className={cn(
-        "space-y-3 rounded-xl border border-slate-200 bg-slate-50/40 p-3.5",
+        "space-y-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/70 p-3.5",
         className
       )}
     >
-      <div className="border-b border-slate-200/80 pb-2">
-        <legend className="text-xs font-bold text-slate-800">{label}</legend>
+      <div className="border-b border-slate-200/80 dark:border-slate-800 pb-2">
+        <legend className="text-xs font-bold text-slate-800 dark:text-slate-200">{label}</legend>
         {description ? (
-          <p className="mt-0.5 text-[11px] text-slate-500">{description}</p>
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{description}</p>
         ) : null}
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{children}</div>

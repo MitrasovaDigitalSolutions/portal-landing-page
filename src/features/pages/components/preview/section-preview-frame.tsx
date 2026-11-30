@@ -5,6 +5,7 @@ import { EyeOff } from "lucide-react";
 import { useFormContext, useWatch } from "react-hook-form";
 import {
   PreviewFrameToolbar,
+  type PreviewColorMode,
   type PreviewViewport,
 } from "@/features/pages/components/preview/preview-frame-toolbar";
 import { PreviewScaledCanvas } from "@/features/pages/components/preview/preview-scaled-canvas";
@@ -39,6 +40,8 @@ export function SectionPreviewFrame({
   onExpand,
 }: SectionPreviewFrameProps): React.JSX.Element {
   const [viewport, setViewport] = React.useState<PreviewViewport>("desktop");
+  const [previewTheme, setPreviewTheme] =
+    React.useState<PreviewColorMode>("light");
   const [zoomPercent, setZoomPercent] = React.useState<number>(100);
   const [blobPreview, setBlobPreview] = React.useState<{
     file: File;
@@ -96,7 +99,7 @@ export function SectionPreviewFrame({
   const isMobile = viewport === "mobile";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100/90 shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-800/80 shadow-xs">
       <PreviewFrameToolbar
         domain={domain}
         pageSlug={page.slug}
@@ -105,13 +108,15 @@ export function SectionPreviewFrame({
         brandColor={resolvedBrandColor}
         viewport={viewport}
         onViewportChange={setViewport}
+        previewTheme={previewTheme}
+        onPreviewThemeChange={setPreviewTheme}
         fullWidth={fullWidth}
         onExpand={onExpand}
       />
 
       {!watchedIsActive ? (
-        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-3.5 py-1.5 text-[11px] font-medium text-amber-800">
-          <EyeOff className="size-3.5 shrink-0 text-amber-600" />
+        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-3.5 py-1.5 text-[11px] font-medium text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+          <EyeOff className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
           <span>Section nonaktif di publik — pratinjau tetap ditampilkan.</span>
         </div>
       ) : null}
@@ -120,11 +125,12 @@ export function SectionPreviewFrame({
         className={cn(
           "p-3 sm:p-4",
           !fullWidth && "max-h-[calc(100vh-11rem)] overflow-y-auto",
-          isMobile && "bg-slate-200/70"
+          isMobile && "bg-slate-200/70 dark:bg-slate-700/80"
         )}
       >
         <PreviewScaledCanvas
           viewport={viewport}
+          previewTheme={previewTheme}
           onScaleChange={setZoomPercent}
           canvasStyle={previewBrandStyle}
         >

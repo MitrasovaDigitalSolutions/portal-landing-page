@@ -24,7 +24,7 @@ export function buildTestimonialColumns(): DataTableColumnDef<TestimonialItem>[]
                 alt={item.name}
                 width={36}
                 height={36}
-                className="size-9 shrink-0 rounded-full border border-slate-200 object-cover"
+                className="size-9 shrink-0 rounded-full border border-slate-200 dark:border-slate-800 object-cover"
               />
             ) : (
               <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
@@ -32,10 +32,10 @@ export function buildTestimonialColumns(): DataTableColumnDef<TestimonialItem>[]
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.name}
               </p>
-              <p className="truncate text-[11px] text-slate-500">
+              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                 {item.title ?? "Klien"}
               </p>
             </div>
@@ -48,7 +48,7 @@ export function buildTestimonialColumns(): DataTableColumnDef<TestimonialItem>[]
       header: "Kutipan Ulasan",
       cell: ({ row }) => (
         <div className="max-w-sm">
-          <p className="line-clamp-1 text-slate-600">
+          <p className="line-clamp-1 text-slate-600 dark:text-slate-400">
             &ldquo;{row.original.message}&rdquo;
           </p>
         </div>
@@ -70,7 +70,7 @@ export function buildTestimonialColumns(): DataTableColumnDef<TestimonialItem>[]
             alt={`Bukti ${row.original.name}`}
             width={40}
             height={40}
-            className="size-10 rounded-lg border border-slate-200 object-cover"
+            className="size-10 rounded-lg border border-slate-200 dark:border-slate-800 object-cover"
           />
         );
       },

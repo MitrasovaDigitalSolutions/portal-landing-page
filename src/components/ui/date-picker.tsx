@@ -118,11 +118,11 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
                 data-open={open || undefined}
                 data-invalid={invalid ? "true" : undefined}
                 className={cn(
-                  "flex w-full items-center justify-start rounded-xl border border-slate-200 bg-white pr-9 text-left font-normal text-slate-800 transition-all outline-none select-none",
-                  "hover:border-slate-300 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20",
+                  "flex w-full items-center justify-start rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card pr-9 text-left font-normal text-slate-800 dark:text-slate-200 transition-all outline-none select-none",
+                  "hover:border-slate-300 dark:hover:border-slate-700 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20",
                   "data-[open]:border-primary data-[open]:ring-3 data-[open]:ring-primary/20",
                   "data-[invalid=true]:border-rose-500 data-[invalid=true]:ring-3 data-[invalid=true]:ring-rose-500/20",
-                  "disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60",
+                  "disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-slate-800/50 disabled:opacity-60",
                   SIZE_CLASSES[size],
                   !selectedDate && "text-slate-400",
                   buttonClassName
@@ -167,7 +167,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             type="button"
             aria-label="Hapus tanggal"
             onClick={handleClear}
-            className="absolute top-1/2 right-2.5 z-10 -translate-y-1/2 rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+            className="absolute top-1/2 right-2.5 z-10 -translate-y-1/2 rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600"
           >
             <X className="size-3.5" />
           </button>

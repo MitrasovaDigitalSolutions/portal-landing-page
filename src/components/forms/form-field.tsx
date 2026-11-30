@@ -22,7 +22,7 @@ export function FormField({
   return (
     <div className={cn("space-y-1.5", className)}>
       {label && (
-        <Label htmlFor={id} className="text-xs font-bold text-slate-700">
+        <Label htmlFor={id} className="text-xs font-bold text-slate-700 dark:text-slate-300">
           {label}
           {required && <span className="ml-1 text-rose-500">*</span>}
         </Label>

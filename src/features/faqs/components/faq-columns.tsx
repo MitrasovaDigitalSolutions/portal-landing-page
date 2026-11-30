@@ -14,7 +14,7 @@ export function buildFaqColumns(
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),
@@ -24,10 +24,10 @@ export function buildFaqColumns(
       header: "Pertanyaan & Jawaban",
       cell: ({ row }) => (
         <div className="max-w-lg space-y-0.5">
-          <p className="line-clamp-1 font-semibold text-slate-900">
+          <p className="line-clamp-1 font-semibold text-slate-900 dark:text-slate-100">
             {row.original.question}
           </p>
-          <p className="line-clamp-1 text-[11px] text-slate-500">
+          <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
             {row.original.answer}
           </p>
         </div>

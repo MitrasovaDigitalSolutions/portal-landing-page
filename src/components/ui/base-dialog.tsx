@@ -59,19 +59,19 @@ export function BaseDialog({
         id={contentId}
         showCloseButton={false}
         className={cn(
-          "flex max-h-[90vh] flex-col rounded-2xl border border-slate-100 bg-white p-5 shadow-2xl sm:p-6",
+          "flex max-h-[92dvh] flex-col rounded-2xl border border-slate-100 bg-white p-4 shadow-2xl sm:p-6 dark:border-slate-800 dark:bg-card",
           sizeClass,
           className
         )}
       >
         {title ? (
-          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 pb-3.5 dark:border-slate-800">
             <div className="min-w-0 flex-1">
-              <DialogTitle className="flex items-center gap-2 text-sm font-bold text-slate-900 sm:text-base">
+              <DialogTitle className="flex items-center gap-2 text-sm font-bold text-slate-900 sm:text-base dark:text-slate-100">
                 {title}
               </DialogTitle>
               {description ? (
-                <DialogDescription className="mt-0.5 text-xs text-slate-500">
+                <DialogDescription className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   {description}
                 </DialogDescription>
               ) : null}
@@ -80,7 +80,7 @@ export function BaseDialog({
             <div className="flex shrink-0 items-center gap-2">
               {headerRight}
               {showCloseButton ? (
-                <DialogClose className="flex size-7 cursor-pointer items-center justify-center rounded-lg border-none bg-transparent text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-700">
+                <DialogClose className="flex size-8 cursor-pointer items-center justify-center rounded-lg border-none bg-transparent text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-700 sm:size-7 dark:hover:bg-slate-800 dark:hover:text-slate-200">
                   <X className="size-4" />
                   <span className="sr-only">Tutup</span>
                 </DialogClose>
@@ -91,7 +91,7 @@ export function BaseDialog({
 
         {scrollable ? (
           <Scrollable
-            className="max-h-[calc(90vh-110px)] min-h-0 flex-1 pr-1"
+            className="max-h-[calc(92dvh-105px)] min-h-0 flex-1 pr-1"
             scrollbarClassName="z-40"
           >
             {children}

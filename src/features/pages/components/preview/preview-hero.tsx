@@ -50,7 +50,7 @@ export function PreviewHero({
   return (
     <div
       className={cn(
-        "border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white",
+        "border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background",
         compact ? "px-5 py-6" : "px-10 py-10"
       )}
     >
@@ -69,7 +69,7 @@ export function PreviewHero({
           </div>
           <h2
             className={cn(
-              "font-extrabold tracking-tight text-slate-900",
+              "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
               compact ? "text-2xl" : "text-3xl leading-tight"
             )}
           >
@@ -78,7 +78,7 @@ export function PreviewHero({
           {data.body ? (
             <p
               className={cn(
-                "mt-2.5 leading-relaxed text-slate-600",
+                "mt-2.5 leading-relaxed text-slate-600 dark:text-slate-400",
                 compact ? "text-sm" : "text-base"
               )}
             >
@@ -90,7 +90,7 @@ export function PreviewHero({
         {stats.length > 0 ? (
           <dl
             className={cn(
-              "grid shrink-0 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-2xs",
+              "grid shrink-0 divide-x divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card shadow-2xs",
               compact && "w-full",
               getHeroStatsCols(stats.length, compact)
             )}
@@ -100,7 +100,7 @@ export function PreviewHero({
                 <dd className="text-xl font-extrabold text-primary tabular-nums">
                   {asString(stat.value, "-")}
                 </dd>
-                <dt className="mt-0.5 text-[11px] font-semibold text-slate-500 uppercase">
+                <dt className="mt-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">
                   {asString(stat.label, "-")}
                 </dt>
               </div>

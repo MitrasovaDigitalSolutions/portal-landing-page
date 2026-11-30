@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 interface PreviewScaledCanvasProps {
   viewport: "desktop" | "mobile";
+  previewTheme?: "light" | "dark";
   onScaleChange?: (percent: number) => void;
   canvasStyle?: React.CSSProperties;
   children: React.ReactNode;
@@ -12,6 +13,7 @@ interface PreviewScaledCanvasProps {
 
 export function PreviewScaledCanvas({
   viewport,
+  previewTheme = "light",
   onScaleChange,
   canvasStyle,
   children,
@@ -86,12 +88,14 @@ export function PreviewScaledCanvas({
     >
       <div
         ref={innerRef}
+        data-preview-theme={previewTheme}
         className={cn(
-          "overflow-hidden bg-white",
+          "brand-theme-scope overflow-hidden bg-background text-foreground",
+          previewTheme === "dark" && "dark",
           isUnscaled && "mx-auto",
           isMobileBezel
-            ? "rounded-2xl border border-slate-300/80 shadow-md ring-4 ring-slate-900/10"
-            : "rounded-xl border border-slate-200/90 shadow-sm"
+            ? "rounded-2xl border border-slate-300/80 shadow-md ring-4 ring-slate-900/10 dark:border-slate-700 dark:ring-black/40"
+            : "rounded-xl border border-slate-200/90 shadow-sm dark:border-slate-800"
         )}
         style={{
           ...canvasStyle,

@@ -57,7 +57,7 @@ export function FormImageUpload<T extends FieldValues>({
   return (
     <div className={cn("space-y-1.5", containerClassName)}>
       {label ? (
-        <label className="block text-xs font-semibold text-slate-700">
+        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
           <span>{label}</span>
           {required ? <span className="ml-0.5 text-rose-500">*</span> : null}
         </label>
@@ -83,7 +83,7 @@ export function FormImageUpload<T extends FieldValues>({
         <p
           className={cn(
             "text-[11px]",
-            hasError ? "font-medium text-rose-500" : "text-slate-500"
+            hasError ? "font-medium text-rose-500" : "text-slate-500 dark:text-slate-400"
           )}
         >
           {captionText}

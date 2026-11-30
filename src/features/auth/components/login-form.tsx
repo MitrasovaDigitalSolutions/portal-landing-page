@@ -59,21 +59,21 @@ export function LoginForm(): React.JSX.Element {
   });
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8">
+    <div className="w-full max-w-md rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-6 shadow-sm sm:p-8">
       <div className="mb-6 space-y-2 text-center">
         <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <ShieldCheck className="size-6" />
         </div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Mitrasova Portal CMS
         </h1>
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           Masuk menggunakan akun administrator untuk mengelola tenant dan konten website.
         </p>
       </div>
 
       {authError ? (
-        <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+        <div className="mb-4 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300">
           {authError}
         </div>
       ) : null}
@@ -114,7 +114,7 @@ export function LoginForm(): React.JSX.Element {
               onClick={() => {
                 setShowPassword((prev) => !prev);
               }}
-              className="absolute top-[30px] right-2.5 flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="absolute top-[30px] right-2.5 flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600"
             >
               {showPassword ? (
                 <EyeOff className="size-4" />

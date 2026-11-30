@@ -27,7 +27,7 @@ export function PreviewHeroSplit({
   return (
     <div
       className={cn(
-        "border-b border-slate-200/80 bg-gradient-to-b from-[#F4F8F5] to-white",
+        "border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-surface-hero to-white dark:to-background",
         compact ? "px-5 py-6" : "px-10 py-10"
       )}
     >
@@ -46,7 +46,7 @@ export function PreviewHeroSplit({
           </div>
           <h2
             className={cn(
-              "font-extrabold tracking-tight text-slate-900",
+              "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
               compact ? "text-2xl" : "text-3xl leading-tight"
             )}
           >
@@ -55,7 +55,7 @@ export function PreviewHeroSplit({
           {data.body ? (
             <p
               className={cn(
-                "mt-3 leading-relaxed text-slate-600",
+                "mt-3 leading-relaxed text-slate-600 dark:text-slate-400",
                 compact ? "text-sm" : "text-base"
               )}
             >
@@ -66,7 +66,7 @@ export function PreviewHeroSplit({
 
         <figure
           className={cn(
-            "overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm",
+            "overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-sm",
             compact ? "" : "col-span-6"
           )}
         >
@@ -74,11 +74,11 @@ export function PreviewHeroSplit({
             <PreviewImage src={imageSrc} alt={title} />
           </div>
           {imageLabel || imageCaption ? (
-            <figcaption className="flex items-start gap-2.5 border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
+            <figcaption className="flex items-start gap-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
               <div>
                 {imageLabel ? (
-                  <p className="font-bold text-slate-900">{imageLabel}</p>
+                  <p className="font-bold text-slate-900 dark:text-slate-100">{imageLabel}</p>
                 ) : null}
                 {imageCaption ? <p className="mt-0.5">{imageCaption}</p> : null}
               </div>

@@ -15,8 +15,8 @@ export function buildInquiryColumns(): DataTableColumnDef<InquiryItem>[] {
         const item = row.original;
         return (
           <div className="space-y-0.5">
-            <p className="font-semibold text-slate-900">{item.name}</p>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{item.name}</p>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1">
                 <Phone className="size-3" />
                 {item.phone}
@@ -37,10 +37,10 @@ export function buildInquiryColumns(): DataTableColumnDef<InquiryItem>[] {
       header: "Subjek & Pesan",
       cell: ({ row }) => (
         <div className="max-w-md space-y-0.5">
-          <p className="truncate font-semibold text-slate-800">
+          <p className="truncate font-semibold text-slate-800 dark:text-slate-200">
             {row.original.subject ?? "Konsultasi Layanan"}
           </p>
-          <p className="line-clamp-1 text-[11px] text-slate-500">
+          <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
             {row.original.message}
           </p>
         </div>
@@ -54,7 +54,7 @@ export function buildInquiryColumns(): DataTableColumnDef<InquiryItem>[] {
     {
       accessorKey: "created_at",
       header: "Tanggal Masuk",
-      meta: { cellClassName: "whitespace-nowrap text-slate-500" },
+      meta: { cellClassName: "whitespace-nowrap text-slate-500 dark:text-slate-400" },
       cell: ({ row }) => <span>{formatDateId(row.original.created_at)}</span>,
     },
   ];

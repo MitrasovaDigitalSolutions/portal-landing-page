@@ -165,16 +165,16 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
     return (
       <div
         className={cn(
-          "flex w-full items-center overflow-hidden rounded-xl border border-slate-200 bg-white transition-all",
+          "flex w-full items-center overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card transition-all",
           "focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20",
           "has-[input[aria-invalid=true]]:border-rose-500 has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-rose-500/20",
-          disabled && "cursor-not-allowed bg-slate-50 opacity-60",
+          disabled && "cursor-not-allowed bg-slate-50 dark:bg-slate-900/70 opacity-60",
           INPUT_SIZE_CLASSES[size],
           containerClassName
         )}
       >
         {leftAddon && (
-          <div className="flex h-full shrink-0 items-center border-r border-slate-200 bg-slate-50/80 px-3 text-xs font-medium text-slate-500 select-none">
+          <div className="flex h-full shrink-0 items-center border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 px-3 text-xs font-medium text-slate-500 dark:text-slate-400 select-none">
             {leftAddon}
           </div>
         )}
@@ -188,13 +188,13 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
           onChange={handleChange}
           onBlur={handleBlur}
           className={cn(
-            "h-full w-full min-w-0 bg-transparent px-3.5 font-medium text-slate-800 tabular-nums outline-none placeholder:font-normal placeholder:text-slate-400 disabled:cursor-not-allowed",
+            "h-full w-full min-w-0 bg-transparent px-3.5 font-medium text-slate-800 dark:text-slate-200 tabular-nums outline-none placeholder:font-normal placeholder:text-slate-400 disabled:cursor-not-allowed",
             className
           )}
           {...props}
         />
         {rightAddon && (
-          <div className="flex h-full shrink-0 items-center border-l border-slate-200 bg-slate-50/80 px-3 text-xs font-medium text-slate-500 select-none">
+          <div className="flex h-full shrink-0 items-center border-l border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 px-3 text-xs font-medium text-slate-500 dark:text-slate-400 select-none">
             {rightAddon}
           </div>
         )}
@@ -279,10 +279,10 @@ export function InputNumberStepper({
   return (
     <div
       className={cn(
-        "flex w-full items-center overflow-hidden rounded-xl border border-slate-200 bg-white transition-all",
+        "flex w-full items-center overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card transition-all",
         "focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20",
         ariaInvalid && "border-rose-500 ring-3 ring-rose-500/20",
-        disabled && "cursor-not-allowed bg-slate-50 opacity-60",
+        disabled && "cursor-not-allowed bg-slate-50 dark:bg-slate-900/70 opacity-60",
         STEPPER_HEIGHTS[size],
         className
       )}
@@ -293,7 +293,7 @@ export function InputNumberStepper({
         onClick={handleDecrement}
         aria-label="Kurangi nilai"
         className={cn(
-          "flex h-full shrink-0 items-center justify-center border-r border-slate-200 bg-slate-50/70 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
+          "flex h-full shrink-0 items-center justify-center border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
           STEPPER_BTN_SIZES[size]
         )}
       >
@@ -333,7 +333,7 @@ export function InputNumberStepper({
             setIsFocused(false);
           }}
           onKeyDown={handleKeyDown}
-          className="w-full min-w-0 bg-transparent text-center text-xs font-semibold text-slate-800 tabular-nums outline-none disabled:cursor-not-allowed"
+          className="w-full min-w-0 bg-transparent text-center text-xs font-semibold text-slate-800 dark:text-slate-200 tabular-nums outline-none disabled:cursor-not-allowed"
         />
         {unit && (
           <span className="shrink-0 text-[11px] font-medium text-slate-400 select-none">
@@ -348,7 +348,7 @@ export function InputNumberStepper({
         onClick={handleIncrement}
         aria-label="Tambah nilai"
         className={cn(
-          "flex h-full shrink-0 items-center justify-center border-l border-slate-200 bg-slate-50/70 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
+          "flex h-full shrink-0 items-center justify-center border-l border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
           STEPPER_BTN_SIZES[size]
         )}
       >

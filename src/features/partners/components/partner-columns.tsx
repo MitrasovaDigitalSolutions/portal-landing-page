@@ -13,7 +13,7 @@ export function buildPartnerColumns(): DataTableColumnDef<PartnerItem>[] {
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),
@@ -27,7 +27,7 @@ export function buildPartnerColumns(): DataTableColumnDef<PartnerItem>[] {
         return (
           <div className="flex items-center gap-3">
             {logoUrl ? (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-1.5">
                 <SmartImage
                   src={logoUrl}
                   alt={item.name}
@@ -37,11 +37,11 @@ export function buildPartnerColumns(): DataTableColumnDef<PartnerItem>[] {
                 />
               </div>
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
                 <Building2 className="size-4" />
               </div>
             )}
-            <span className="font-semibold text-slate-900">{item.name}</span>
+            <span className="font-semibold text-slate-900 dark:text-slate-100">{item.name}</span>
           </div>
         );
       },
@@ -56,7 +56,7 @@ export function buildPartnerColumns(): DataTableColumnDef<PartnerItem>[] {
           return <span className="text-slate-400">—</span>;
         }
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
             <Phone className="size-3 text-slate-400" />
             <span>{phone}</span>
           </span>

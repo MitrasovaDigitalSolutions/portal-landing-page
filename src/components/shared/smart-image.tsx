@@ -65,7 +65,7 @@ export function SmartImage({
     return (
       <div
         className={cn(
-          "flex size-full items-center justify-center bg-slate-100 text-slate-400",
+          "flex size-full items-center justify-center bg-slate-100 dark:bg-slate-800/80 text-slate-400",
           fallbackClassName
         )}
       >
@@ -93,7 +93,7 @@ export function SmartImage({
       {shouldBlurUp && !isLoaded ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-pulse bg-slate-200/75"
+          className="pointer-events-none absolute inset-0 animate-pulse bg-slate-200/75 dark:bg-slate-700/80"
         />
       ) : null}
 

@@ -26,7 +26,7 @@ export function PreviewOffice({
   const showEmbed = isValidMapsEmbedUrl(mapsEmbed);
 
   return (
-    <div className={cn("bg-white", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-white dark:bg-card", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div
         className={cn(
           "grid items-stretch",
@@ -48,20 +48,20 @@ export function PreviewOffice({
             </div>
             <h2
               className={cn(
-                "font-extrabold tracking-tight text-slate-900",
+                "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
                 compact ? "text-xl" : "text-2xl"
               )}
             >
               {title}
             </h2>
 
-            <div className="mt-4 flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+            <div className="mt-4 flex items-start gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-4">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-              <p className="text-sm leading-relaxed text-slate-700">{address}</p>
+              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">{address}</p>
             </div>
           </div>
 
-          <span className="inline-flex h-10 w-fit items-center gap-2 rounded-xl bg-primary px-5 text-xs font-bold text-white shadow-xs">
+          <span className="inline-flex h-10 w-fit items-center gap-2 rounded-xl bg-primary-solid px-5 text-xs font-bold text-white shadow-xs">
             <span>Buka Google Maps</span>
             <ExternalLink className="size-3.5" />
           </span>
@@ -69,7 +69,7 @@ export function PreviewOffice({
 
         <div
           className={cn(
-            "overflow-hidden rounded-2xl border border-slate-200 bg-slate-100",
+            "overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80",
             !compact && "col-span-7"
           )}
         >
@@ -88,7 +88,7 @@ export function PreviewOffice({
               )}
             >
               <MapPin className="size-7 opacity-60" />
-              <p className="text-sm font-semibold text-slate-600">
+              <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                 Pratinjau Peta Google Maps
               </p>
               <p className="max-w-xs text-xs">

@@ -49,12 +49,12 @@ export function SettingsDisplayTab(): React.JSX.Element {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-xs font-semibold text-slate-700">
+        <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300">
           Mode Tampilan Produk & Layanan
         </h3>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
           Pilih bagaimana produk dan layanan ditampilkan pada beranda dan halaman{" "}
-          <span className="font-semibold text-slate-700">/produk</span> website
+          <span className="font-semibold text-slate-700 dark:text-slate-300">/produk</span> website
           publik tenant ini.
         </p>
       </div>

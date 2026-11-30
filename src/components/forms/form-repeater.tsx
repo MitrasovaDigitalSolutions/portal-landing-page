@@ -56,11 +56,11 @@ export function FormRepeater({
   const listError = getFieldError(errors, name);
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/40 p-3.5">
+    <div className="space-y-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/70 p-3.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-slate-800">{label}</span>
-          <span className="rounded-md bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 tabular-nums">
+          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{label}</span>
+          <span className="rounded-md bg-slate-200/70 dark:bg-slate-700/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 tabular-nums">
             {fields.length}
           </span>
         </div>
@@ -72,7 +72,7 @@ export function FormRepeater({
           onClick={() => {
             append(defaultItem());
           }}
-          className="h-7 gap-1 rounded-lg border-primary/30 bg-white px-2.5 text-[11px] font-semibold text-primary hover:bg-primary/5"
+          className="h-7 gap-1 rounded-lg border-primary/30 bg-white dark:bg-card px-2.5 text-[11px] font-semibold text-primary hover:bg-primary/5"
         >
           <Plus className="size-3.5" />
           <span>{addLabel}</span>
@@ -80,7 +80,7 @@ export function FormRepeater({
       </div>
 
       {fields.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-200 bg-white/80 px-3 py-4 text-center text-xs text-slate-500">
+        <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card/80 px-3 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
           {emptyHint}
         </div>
       ) : (

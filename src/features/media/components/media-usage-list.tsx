@@ -16,15 +16,15 @@ export function MediaUsageList({
 }: MediaUsageListProps): React.JSX.Element {
   if (usage.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 text-center text-xs text-slate-500">
+      <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 px-4 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
         Gambar ini tidak direferensikan oleh konten atau pengaturan mana pun.
       </div>
     );
   }
 
   return (
-    <Scrollable className="max-h-44 rounded-xl border border-slate-200 bg-white">
-      <ul className="divide-y divide-slate-100">
+    <Scrollable className="max-h-44 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card">
+      <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
         {usage.map((ref, idx) => {
           const meta = resolveUsageMeta(ref);
           return (
@@ -37,7 +37,7 @@ export function MediaUsageList({
                   <Badge variant="secondary" className="text-[10px]">
                     {meta.typeLabel}
                   </Badge>
-                  <span className="truncate text-xs font-semibold text-slate-800">
+                  <span className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">
                     {ref.label ?? `#${ref.id}`}
                   </span>
                 </div>
@@ -49,7 +49,7 @@ export function MediaUsageList({
               <Link
                 href={meta.href}
                 onClick={onNavigate}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-primary hover:bg-primary/5"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-semibold text-primary hover:bg-primary/5"
               >
                 <span>Buka</span>
                 <ArrowUpRight className="size-3" />

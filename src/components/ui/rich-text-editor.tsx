@@ -81,8 +81,8 @@ function ToolbarButton({
             aria-pressed={active}
             onClick={onClick}
             className={cn(
-              "inline-flex size-8 items-center justify-center rounded-lg text-slate-600 transition-colors outline-none",
-              "hover:bg-slate-200/70 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-primary/30",
+              "inline-flex size-8 items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 transition-colors outline-none",
+              "hover:bg-slate-200/70 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-primary/30",
               active && "bg-primary/12 text-primary hover:bg-primary/15",
               "disabled:pointer-events-none disabled:opacity-35"
             )}
@@ -97,7 +97,7 @@ function ToolbarButton({
 }
 
 function ToolbarDivider(): React.JSX.Element {
-  return <span className="mx-1 h-5 w-px shrink-0 bg-slate-200" />;
+  return <span className="mx-1 h-5 w-px shrink-0 bg-slate-200 dark:bg-slate-700/80" />;
 }
 
 function LinkToolbarPopover({
@@ -142,8 +142,8 @@ function LinkToolbarPopover({
             aria-label="Sisipkan Tautan"
             aria-pressed={isActive}
             className={cn(
-              "inline-flex size-8 items-center justify-center rounded-lg text-slate-600 transition-colors outline-none",
-              "hover:bg-slate-200/70 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-primary/30",
+              "inline-flex size-8 items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 transition-colors outline-none",
+              "hover:bg-slate-200/70 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-primary/30",
               isActive && "bg-primary/12 text-primary hover:bg-primary/15"
             )}
           />
@@ -152,7 +152,7 @@ function LinkToolbarPopover({
         <Link2 className="size-4" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-72 space-y-2.5 p-3">
-        <p className="text-xs font-semibold text-slate-800">Tautan URL</p>
+        <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">Tautan URL</p>
         <Input
           type="url"
           value={url}
@@ -177,7 +177,7 @@ function LinkToolbarPopover({
                 editor.chain().focus().extendMarkRange("link").unsetLink().run();
                 setOpen(false);
               }}
-              className="h-8 rounded-lg px-2.5 text-xs text-rose-600 hover:bg-rose-50"
+              className="h-8 rounded-lg px-2.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50"
             >
               Hapus
             </Button>
@@ -234,14 +234,14 @@ function ImageToolbarPopover({
           <button
             type="button"
             aria-label="Sisipkan Gambar dari URL"
-            className="inline-flex size-8 items-center justify-center rounded-lg text-slate-600 transition-colors outline-none hover:bg-slate-200/70 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="inline-flex size-8 items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 transition-colors outline-none hover:bg-slate-200/70 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100 focus-visible:ring-2 focus-visible:ring-primary/30"
           />
         }
       >
         <ImageIcon className="size-4" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-72 space-y-2.5 p-3">
-        <p className="text-xs font-semibold text-slate-800">
+        <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
           Sisipkan Gambar via URL
         </p>
         <Input
@@ -325,7 +325,7 @@ function RichTextToolbar({ editor }: { editor: Editor }): React.JSX.Element {
   };
 
   return (
-    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-0.5 border-b border-slate-200 bg-slate-50/95 px-3 py-2 backdrop-blur-xs">
+    <div className="no-scrollbar sticky top-0 z-20 flex flex-nowrap items-center gap-0.5 overflow-x-auto border-b border-slate-200 bg-slate-50/95 px-3 py-2 backdrop-blur-xs sm:flex-wrap dark:border-slate-800 dark:bg-slate-900/95">
       <ToolbarButton
         label="Urungkan (Ctrl+Z)"
         disabled={!state.canUndo}
@@ -354,7 +354,7 @@ function RichTextToolbar({ editor }: { editor: Editor }): React.JSX.Element {
           value={state.heading}
           options={HEADING_OPTIONS}
           onValueChange={handleHeadingChange}
-          className="h-8 rounded-lg border-slate-200/90 text-xs"
+          className="h-8 rounded-lg border-slate-200/90 dark:border-slate-800 text-xs"
         />
       </div>
 
@@ -512,13 +512,13 @@ function RichTextStatusBar({ editor }: { editor: Editor }): React.JSX.Element {
   });
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-2 text-[11px] text-slate-500">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-4 py-2 text-[11px] text-slate-500 dark:text-slate-400">
       <div className="flex items-center gap-3 tabular-nums">
         <span>
-          <strong className="font-semibold text-slate-700">{stats.words}</strong> kata
+          <strong className="font-semibold text-slate-700 dark:text-slate-300">{stats.words}</strong> kata
         </span>
         <span>
-          <strong className="font-semibold text-slate-700">{stats.chars}</strong> karakter
+          <strong className="font-semibold text-slate-700 dark:text-slate-300">{stats.chars}</strong> karakter
         </span>
       </div>
       <span>Estimasi baca ~{stats.minutes} menit</span>
@@ -566,14 +566,14 @@ export function RichTextEditor({
       Highlight,
       Image.configure({
         HTMLAttributes: {
-          class: "rounded-xl border border-slate-200 max-w-full h-auto",
+          class: "rounded-xl border border-slate-200 dark:border-slate-800 max-w-full h-auto",
         },
       }),
     ],
     content: value,
     editorProps: {
       attributes: {
-        class: "rich-content min-h-[420px] focus:outline-none",
+        class: "rich-content min-h-[260px] sm:min-h-[420px] focus:outline-none",
       },
     },
     onUpdate: ({ editor: instance }) => {
@@ -595,12 +595,12 @@ export function RichTextEditor({
     return (
       <div
         className={cn(
-          "overflow-hidden rounded-2xl border border-slate-200 bg-slate-100/70",
+          "overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/80",
           className
         )}
       >
-        <div className="h-12 border-b border-slate-200 bg-slate-50" />
-        <div className="mx-auto my-5 min-h-[460px] max-w-3xl animate-pulse rounded-xl border border-slate-200/80 bg-white p-8" />
+        <div className="h-12 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70" />
+        <div className="mx-auto my-5 min-h-[460px] max-w-3xl animate-pulse rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-8" />
       </div>
     );
   }
@@ -609,15 +609,15 @@ export function RichTextEditor({
     <div
       data-invalid={invalid ? "true" : undefined}
       className={cn(
-        "overflow-hidden rounded-2xl border border-slate-200 bg-slate-100/70 transition-colors",
+        "overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/80 transition-colors",
         "data-[invalid=true]:border-rose-500 data-[invalid=true]:ring-3 data-[invalid=true]:ring-rose-500/20",
         className
       )}
     >
       <RichTextToolbar editor={editor} />
 
-      <div className="p-3 sm:p-5">
-        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200/80 bg-white px-5 py-6 shadow-xs sm:px-10 sm:py-8">
+      <div className="p-2.5 sm:p-5">
+        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200/80 bg-white px-4 py-5 shadow-xs sm:px-10 sm:py-8 dark:border-slate-800 dark:bg-slate-950/70">
           {topSlot}
           <EditorContent editor={editor} />
         </div>

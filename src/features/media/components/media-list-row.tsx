@@ -36,7 +36,7 @@ export function MediaListRow({
   const usageCount = item.usage.length;
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-2xs transition-colors hover:border-primary/35 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-3 shadow-2xs transition-colors hover:border-primary/35 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
@@ -44,7 +44,7 @@ export function MediaListRow({
             onPreview(item);
           }}
           aria-label={`Perbesar ${filename}`}
-          className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+          className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80"
         >
           <SmartImage
             src={toMediaProxyPath(item)}
@@ -62,7 +62,7 @@ export function MediaListRow({
             onClick={() => {
               onDetail(item);
             }}
-            className="block max-w-full truncate text-left text-xs font-bold text-slate-900 hover:text-primary"
+            className="block max-w-full truncate text-left text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-primary"
           >
             {filename}
           </button>
@@ -83,7 +83,7 @@ export function MediaListRow({
           </Badge>
         </div>
 
-        <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
           {formatMediaSize(item.size)} · {formatDateId(item.modified_at)}
         </span>
 
@@ -108,7 +108,7 @@ export function MediaListRow({
             onClick={() => {
               onDetail(item);
             }}
-            className="size-7 rounded-lg text-slate-600"
+            className="size-7 rounded-lg text-slate-600 dark:text-slate-400"
           >
             <Info className="size-3.5" />
           </Button>
@@ -120,7 +120,7 @@ export function MediaListRow({
             onClick={() => {
               onCopyUrl(item);
             }}
-            className="size-7 rounded-lg text-slate-600"
+            className="size-7 rounded-lg text-slate-600 dark:text-slate-400"
           >
             <Copy className="size-3.5" />
           </Button>
@@ -132,7 +132,7 @@ export function MediaListRow({
             onClick={() => {
               onDelete(item);
             }}
-            className="size-7 rounded-lg text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+            className="size-7 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300"
           >
             <Trash2 className="size-3.5" />
           </Button>

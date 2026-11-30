@@ -40,7 +40,7 @@ export function PreviewStrategyValues({
   }
 
   return (
-    <div className={cn("bg-white", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-white dark:bg-card", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div className="mb-6 max-w-2xl">
         <div className="mb-2.5 inline-flex items-center gap-2.5">
           <span className="h-0.5 w-6 rounded-full bg-primary" />
@@ -50,14 +50,14 @@ export function PreviewStrategyValues({
         </div>
         <h2
           className={cn(
-            "font-extrabold tracking-tight text-slate-900",
+            "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
             compact ? "text-xl" : "text-3xl"
           )}
         >
           {title}
         </h2>
         {data.body ? (
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {data.body}
           </p>
         ) : null}
@@ -74,22 +74,22 @@ export function PreviewStrategyValues({
             return (
               <article
                 key={idx}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-2xs"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-extrabold text-primary tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-base font-extrabold text-slate-900">
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
                     {asString(item.title, `Item #${idx + 1}`)}
                   </h3>
                 </div>
                 {points.length > 0 ? (
-                  <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
+                  <div className="mt-3 space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
                     {points.map((pt, pIdx) => (
                       <p
                         key={pIdx}
-                        className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
+                        className="flex items-start gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
                       >
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                         <span>{pt}</span>
@@ -104,8 +104,8 @@ export function PreviewStrategyValues({
       ) : null}
 
       {openings.length > 0 ? (
-        <div className="mt-8 space-y-3 border-t border-slate-100 pt-6">
-          <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-800">
+        <div className="mt-8 space-y-3 border-t border-slate-100 dark:border-slate-800/80 pt-6">
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
             <Briefcase className="size-4 text-primary" />
             <span>Lowongan Terbuka ({openings.length})</span>
           </div>
@@ -120,7 +120,7 @@ export function PreviewStrategyValues({
             {openings.map((job, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {asString(job.type) ? (
@@ -129,17 +129,17 @@ export function PreviewStrategyValues({
                     </span>
                   ) : null}
                   {asString(job.location) ? (
-                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                       <MapPin className="size-3 text-primary" />
                       {asString(job.location)}
                     </span>
                   ) : null}
                 </div>
-                <h4 className="mt-2 text-base font-bold text-slate-900">
+                <h4 className="mt-2 text-base font-bold text-slate-900 dark:text-slate-100">
                   {asString(job.title, `Lowongan #${idx + 1}`)}
                 </h4>
                 {asString(job.description) ? (
-                  <p className="mt-1.5 text-sm text-slate-600">
+                  <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
                     {asString(job.description)}
                   </p>
                 ) : null}
@@ -156,7 +156,7 @@ export function PreviewStrategyValues({
       ) : null}
 
       {items.length === 0 && openings.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 py-8 text-center text-xs text-slate-400">
+        <p className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 py-8 text-center text-xs text-slate-400">
           Tambahkan item pada form untuk melihat kartu pratinjau.
         </p>
       ) : null}

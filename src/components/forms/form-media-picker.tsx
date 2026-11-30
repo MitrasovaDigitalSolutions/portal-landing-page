@@ -54,7 +54,7 @@ export function FormMediaPicker<T extends FieldValues>({
   return (
     <div className={cn("space-y-1.5", containerClassName)}>
       {label ? (
-        <label className="block text-xs font-semibold text-slate-700">
+        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
           <span>{label}</span>
           {required ? <span className="ml-0.5 text-rose-500">*</span> : null}
         </label>
@@ -62,11 +62,11 @@ export function FormMediaPicker<T extends FieldValues>({
 
       <div
         className={cn(
-          "flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5",
+          "flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-2.5",
           hasError && "border-rose-500 ring-2 ring-rose-500/15"
         )}
       >
-        <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+        <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
           {pathValue ? (
             <SmartImage
               src={null}
@@ -82,7 +82,7 @@ export function FormMediaPicker<T extends FieldValues>({
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-mono text-[11px] font-medium text-slate-700">
+          <p className="truncate font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">
             {pathValue || "Belum ada gambar dipilih"}
           </p>
           <p className="text-[10px] text-slate-400">
@@ -111,7 +111,7 @@ export function FormMediaPicker<T extends FieldValues>({
               onClick={() => {
                 field.onChange("");
               }}
-              className="size-8 text-rose-500 hover:bg-rose-50 hover:text-rose-600"
+              className="size-8 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600"
             >
               <Trash2 className="size-3.5" />
             </Button>
@@ -123,7 +123,7 @@ export function FormMediaPicker<T extends FieldValues>({
         <p
           className={cn(
             "text-[11px]",
-            hasError ? "font-medium text-rose-500" : "text-slate-500"
+            hasError ? "font-medium text-rose-500" : "text-slate-500 dark:text-slate-400"
           )}
         >
           {captionText}

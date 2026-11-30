@@ -19,7 +19,7 @@ export function PortalSidebar(): React.JSX.Element {
     <>
       <aside
         className={cn(
-          "sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-slate-200 bg-white text-slate-700 transition-all duration-200 lg:flex",
+          "sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-700 dark:text-slate-300 transition-all duration-200 lg:flex",
           isCollapsed ? "w-16" : "w-60"
         )}
       >
@@ -28,7 +28,7 @@ export function PortalSidebar(): React.JSX.Element {
           onClick={toggle}
           aria-label={isCollapsed ? "Perluas Sidebar" : "Ciutkan Sidebar"}
           title={isCollapsed ? "Perluas Menu" : "Sembunyikan Menu"}
-          className="absolute top-2 -right-4 z-40 hidden h-12 w-4 cursor-pointer items-center justify-center rounded-r-lg border border-l-0 border-slate-200 bg-white text-slate-500 shadow-xs transition-all outline-none hover:bg-slate-50 hover:text-primary lg:flex"
+          className="absolute top-2 -right-4 z-40 hidden h-12 w-4 cursor-pointer items-center justify-center rounded-r-lg border border-l-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-500 dark:text-slate-400 shadow-xs transition-all outline-none hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-primary lg:flex"
         >
           {isCollapsed ? (
             <ChevronsRight className="size-3 stroke-[2.75]" />
@@ -39,7 +39,7 @@ export function PortalSidebar(): React.JSX.Element {
 
         <div
           className={cn(
-            "flex h-14 items-center border-b border-slate-100",
+            "flex h-14 items-center border-b border-slate-100 dark:border-slate-800/80",
             isCollapsed ? "justify-center px-2" : "px-4"
           )}
         >
@@ -50,15 +50,15 @@ export function PortalSidebar(): React.JSX.Element {
               isCollapsed && "justify-center"
             )}
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-2xs">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-solid text-white shadow-2xs">
               <Landmark className="size-4" />
             </span>
             {isCollapsed ? null : (
               <span className="min-w-0">
-                <span className="block truncate text-sm font-bold tracking-tight text-slate-900">
+                <span className="block truncate text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
                   Mitrasova CMS
                 </span>
-                <span className="block truncate text-[10px] font-medium text-slate-500">
+                <span className="block truncate text-[10px] font-medium text-slate-500 dark:text-slate-400">
                   {subtitle}
                 </span>
               </span>

@@ -71,8 +71,8 @@ export function MediaReplaceDialog({
     >
       {item ? (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-3">
+            <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card">
               <SmartImage
                 src={toMediaProxyPath(item)}
                 fallbackPath={item.path}
@@ -83,10 +83,10 @@ export function MediaReplaceDialog({
               />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold text-slate-900">
+              <p className="truncate text-xs font-bold text-slate-900 dark:text-slate-100">
                 {extractMediaFilename(item.path)}
               </p>
-              <p className="truncate font-mono text-[11px] text-slate-500">
+              <p className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 {item.path}
               </p>
               <p className="mt-0.5 text-[11px] font-medium text-primary">
@@ -98,7 +98,7 @@ export function MediaReplaceDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Pilih Gambar Pengganti <span className="text-rose-500">*</span>
             </label>
             <ImageUpload
@@ -113,13 +113,13 @@ export function MediaReplaceDialog({
             {uploadError ? (
               <p className="text-[11px] font-medium text-rose-500">{uploadError}</p>
             ) : (
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Mendukung JPG, JPEG, PNG, WEBP, GIF, dan SVG maksimal 10 MB.
               </p>
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
             <Button
               type="button"
               variant="outline"

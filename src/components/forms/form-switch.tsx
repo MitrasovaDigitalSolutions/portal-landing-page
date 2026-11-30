@@ -42,18 +42,18 @@ export function FormSwitch<T extends FieldValues>({
         className={cn(
           "flex items-center justify-between gap-3",
           bordered &&
-            "rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 transition-colors hover:border-slate-300"
+            "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 px-3.5 py-2.5 transition-colors hover:border-slate-300 dark:hover:border-slate-700"
         )}
       >
         <div className="min-w-0 flex-1 space-y-0.5">
           <label
             htmlFor={name}
-            className="block cursor-pointer text-xs font-semibold text-slate-800"
+            className="block cursor-pointer text-xs font-semibold text-slate-800 dark:text-slate-200"
           >
             {label}
           </label>
           {description ? (
-            <p className="text-[11px] leading-snug text-slate-500">
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
               {description}
             </p>
           ) : null}

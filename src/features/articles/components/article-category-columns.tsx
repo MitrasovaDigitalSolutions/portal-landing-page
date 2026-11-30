@@ -11,7 +11,7 @@ export function buildArticleCategoryColumns(): DataTableColumnDef<ArticleCategor
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),
@@ -21,9 +21,9 @@ export function buildArticleCategoryColumns(): DataTableColumnDef<ArticleCategor
       header: "Nama Kategori",
       cell: ({ row }) => (
         <div className="max-w-md">
-          <p className="font-semibold text-slate-900">{row.original.name}</p>
+          <p className="font-semibold text-slate-900 dark:text-slate-100">{row.original.name}</p>
           {row.original.description ? (
-            <p className="line-clamp-1 text-[11px] text-slate-500">
+            <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
               {row.original.description}
             </p>
           ) : null}
@@ -34,7 +34,7 @@ export function buildArticleCategoryColumns(): DataTableColumnDef<ArticleCategor
       accessorKey: "slug",
       header: "Slug",
       cell: ({ row }) => (
-        <code className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+        <code className="rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] text-slate-600 dark:text-slate-400">
           {row.original.slug}
         </code>
       ),

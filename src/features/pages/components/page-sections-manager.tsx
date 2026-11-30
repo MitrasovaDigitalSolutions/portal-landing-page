@@ -78,14 +78,14 @@ export function PageSectionsManager({
     );
   } else {
     bodyContent = (
-      <Card className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center">
-        <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+      <Card className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-card py-12 text-center">
+        <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-400">
           <Layers className="size-5" />
         </div>
-        <p className="text-sm font-bold text-slate-800">
+        <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
           Belum ada section pada halaman ini
         </p>
-        <p className="max-w-sm text-xs text-slate-500">
+        <p className="max-w-sm text-xs text-slate-500 dark:text-slate-400">
           Tambahkan section seperti hero, sejarah, visi-misi, atau cta untuk
           menyusun konten halaman ini.
         </p>

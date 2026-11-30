@@ -43,7 +43,7 @@ export function MediaDetailDialog({
     >
       {item ? (
         <div className="space-y-5">
-          <div className="relative flex h-56 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100/80 sm:h-64">
+          <div className="relative flex h-56 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/80 sm:h-64">
             <SmartImage
               src={previewUrl}
               fallbackPath={item.path}
@@ -59,23 +59,23 @@ export function MediaDetailDialog({
               onClick={() => {
                 onPreview(item);
               }}
-              className="absolute right-3 bottom-3 h-8 gap-1.5 rounded-lg bg-white/95 px-3 text-xs font-semibold shadow-sm"
+              className="absolute right-3 bottom-3 h-8 gap-1.5 rounded-lg bg-white/95 dark:bg-card/95 px-3 text-xs font-semibold shadow-sm"
             >
               <Expand className="size-3.5" />
               <span>Layar Penuh</span>
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-xs sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-3.5 text-xs sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <p className="text-[11px] font-medium text-slate-500">Path Storage</p>
-              <p className="mt-0.5 font-mono text-[11px] font-semibold break-all text-slate-800">
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Path Storage</p>
+              <p className="mt-0.5 font-mono text-[11px] font-semibold break-all text-slate-800 dark:text-slate-200">
                 {item.path}
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium text-slate-500">Ukuran & Update</p>
-              <p className="mt-0.5 font-semibold text-slate-800 tabular-nums">
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Ukuran & Update</p>
+              <p className="mt-0.5 font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                 {formatMediaSize(item.size)} · {formatDateId(item.modified_at)}
               </p>
             </div>
@@ -83,7 +83,7 @@ export function MediaDetailDialog({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-bold text-slate-800">
+              <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
                 Dipakai di Konten ({item.usage.length})
               </p>
               <div className="flex items-center gap-1.5">
@@ -128,7 +128,7 @@ export function MediaDetailDialog({
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
             <Button
               type="button"
               variant="outline"
@@ -137,7 +137,7 @@ export function MediaDetailDialog({
                 onOpenChange(false);
                 onDelete(item);
               }}
-              className="gap-1.5 rounded-xl border-rose-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+              className="gap-1.5 rounded-xl border-rose-200 dark:border-rose-800/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300"
             >
               <Trash2 className="size-3.5" />
               <span>Hapus Gambar</span>

@@ -98,10 +98,10 @@ export function SiteFormDialog({
           </div>
 
           {site?.api_key ? (
-            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-3 py-2 text-xs text-slate-600 dark:text-slate-400">
               <KeyRound className="size-4 shrink-0 text-primary" />
               <span className="font-medium">API Key:</span>
-              <code className="truncate font-mono text-[11px] font-semibold text-slate-800">
+              <code className="truncate font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200">
                 {site.api_key}
               </code>
             </div>

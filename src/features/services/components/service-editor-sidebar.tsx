@@ -92,12 +92,12 @@ export function ServiceEditorSidebar({
 
   return (
     <aside className="space-y-4 xl:sticky xl:top-20">
-      <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-        <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-sm font-bold text-slate-900">
+      <section className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs">
+        <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Organisasi & Publikasi
           </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             Atur kategori layanan, visibilitas, dan urutan tampil.
           </p>
         </div>
@@ -129,9 +129,9 @@ export function ServiceEditorSidebar({
         />
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-        <div className="border-b border-slate-100 pb-2.5">
-          <h2 className="text-xs font-bold tracking-wide text-slate-800 uppercase">
+      <section className="space-y-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-xs">
+        <div className="border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
+          <h2 className="text-xs font-bold tracking-wide text-slate-800 dark:text-slate-200 uppercase">
             Kelengkapan Konten
           </h2>
         </div>
@@ -140,7 +140,7 @@ export function ServiceEditorSidebar({
           {checklist.map((item) => (
             <li
               key={item.label}
-              className="flex items-center gap-2 text-slate-600"
+              className="flex items-center gap-2 text-slate-600 dark:text-slate-400"
             >
               {item.done ? (
                 <CheckCircle2 className="size-3.5 shrink-0 text-emerald-500" />
@@ -148,7 +148,7 @@ export function ServiceEditorSidebar({
                 <CircleDashed className="size-3.5 shrink-0 text-slate-300" />
               )}
               <span className="min-w-0 flex-1 truncate">{item.label}</span>
-              <span className="max-w-28 shrink-0 truncate text-[11px] font-medium text-slate-500">
+              <span className="max-w-28 shrink-0 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 {item.meta}
               </span>
             </li>

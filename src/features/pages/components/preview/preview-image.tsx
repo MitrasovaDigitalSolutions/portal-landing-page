@@ -21,7 +21,7 @@ export function PreviewImage({
     return (
       <div
         className={cn(
-          "flex size-full flex-col items-center justify-center gap-1.5 bg-slate-100 px-4 text-center text-slate-400",
+          "flex size-full flex-col items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-4 text-center text-slate-400",
           className
         )}
       >

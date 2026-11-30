@@ -26,7 +26,7 @@ export function PreviewVisionMission({
   }
 
   return (
-    <div className={cn("bg-[#F7F9F7]", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-surface-subtle", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div className="mb-6 max-w-2xl">
         <div className="mb-2.5 inline-flex items-center gap-2.5">
           <span className="h-0.5 w-6 rounded-full bg-primary" />
@@ -36,7 +36,7 @@ export function PreviewVisionMission({
         </div>
         <h2
           className={cn(
-            "font-extrabold tracking-tight text-slate-900",
+            "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
             compact ? "text-xl" : "text-3xl"
           )}
         >
@@ -47,7 +47,7 @@ export function PreviewVisionMission({
       {visi ? (
         <div
           className={cn(
-            "rounded-2xl bg-primary text-white shadow-md",
+            "rounded-2xl bg-primary-solid text-white shadow-md",
             compact ? "p-6" : "p-8"
           )}
         >
@@ -76,16 +76,16 @@ export function PreviewVisionMission({
           {misi.map((item, idx) => (
             <article
               key={idx}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-2xs"
             >
               <span className="inline-block rounded-md bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary uppercase tabular-nums">
                 Misi {String(idx + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-3 text-base font-extrabold text-slate-900">
+              <h3 className="mt-3 text-base font-extrabold text-slate-900 dark:text-slate-100">
                 {asString(item.title, `Misi ${idx + 1}`)}
               </h3>
               {asString(item.desc) ? (
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {asString(item.desc)}
                 </p>
               ) : null}
@@ -95,7 +95,7 @@ export function PreviewVisionMission({
       ) : null}
 
       {!visi && misi.length === 0 ? (
-        <p className="mt-4 rounded-xl border border-dashed border-slate-200 bg-white py-8 text-center text-xs text-slate-400">
+        <p className="mt-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-card py-8 text-center text-xs text-slate-400">
           Isi Visi dan tambahkan daftar Misi untuk melihat pratinjau.
         </p>
       ) : null}

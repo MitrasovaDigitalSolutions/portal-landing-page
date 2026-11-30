@@ -95,7 +95,7 @@ export function MapsSearchBox({
   return (
     <div ref={containerRef} className="relative space-y-1.5">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[220px] flex-1">
+        <div className="relative min-w-0 flex-1 sm:min-w-[220px]">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
           <Input
             type="text"
@@ -108,31 +108,31 @@ export function MapsSearchBox({
           />
           {isLoading ? <Loader2 className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-primary" /> : null}
           {!isLoading && query.length > 0 ? (
-            <button type="button" aria-label="Hapus pencarian" onClick={clearSearch} className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700">
+            <button type="button" aria-label="Hapus pencarian" onClick={clearSearch} className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
               <X className="size-3.5" />
             </button>
           ) : null}
         </div>
         {currentAddress.trim().length > 0 ? (
-          <Button type="button" variant="outline" size="sm" onClick={() => { setQuery(currentAddress.trim()); void runSearch(currentAddress); }} className="h-9 gap-1.5 rounded-xl border-slate-200 text-xs font-semibold text-slate-700 hover:border-primary/40 hover:text-primary">
+          <Button type="button" variant="outline" size="sm" onClick={() => { setQuery(currentAddress.trim()); void runSearch(currentAddress); }} className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-primary/40 hover:text-primary">
             <Compass className="size-3.5" />
             <span>Cari dari Alamat</span>
           </Button>
         ) : null}
       </div>
       {showDropdown ? (
-        <ul className="absolute z-30 max-h-60 w-full divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
+        <ul className="absolute z-30 max-h-60 w-full divide-y divide-slate-100 dark:divide-slate-800/80 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card shadow-lg">
           {results.length > 0 ? (
             results.map((item) => (
               <li key={item.id}>
-                <button type="button" onClick={() => { onSelectPlace(item); setQuery(item.title); setIsOpen(false); }} className="w-full px-3.5 py-2 text-left transition-colors hover:bg-slate-50">
-                  <p className="truncate text-xs font-semibold text-slate-800">{item.title}</p>
-                  <p className="truncate text-[11px] text-slate-500">{item.address}</p>
+                <button type="button" onClick={() => { onSelectPlace(item); setQuery(item.title); setIsOpen(false); }} className="w-full px-3.5 py-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/80">
+                  <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">{item.title}</p>
+                  <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.address}</p>
                 </button>
               </li>
             ))
           ) : (
-            <li className="px-3.5 py-2.5 text-xs text-slate-500">Lokasi tidak ditemukan. Coba kata kunci lebih umum atau klik langsung pada peta.</li>
+            <li className="px-3.5 py-2.5 text-xs text-slate-500 dark:text-slate-400">Lokasi tidak ditemukan. Coba kata kunci lebih umum atau klik langsung pada peta.</li>
           )}
         </ul>
       ) : null}

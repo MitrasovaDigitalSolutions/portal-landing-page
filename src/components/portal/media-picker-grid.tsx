@@ -37,10 +37,10 @@ export function MediaPickerGrid({
               "group flex cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all",
               isSelected
                 ? "border-primary bg-primary/5 ring-2 ring-primary/25"
-                : "border-slate-200 bg-white hover:border-primary/40 hover:shadow-xs"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-card hover:border-primary/40 hover:shadow-xs"
             )}
           >
-            <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100">
+            <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100 dark:bg-slate-800/80">
               <SmartImage
                 src={item.url}
                 fallbackPath={item.path}
@@ -51,14 +51,14 @@ export function MediaPickerGrid({
                 fallback={<ImageOff className="size-5 text-slate-400" />}
               />
               {isSelected ? (
-                <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-white shadow-xs">
+                <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-primary-solid text-white shadow-xs">
                   <Check className="size-3" />
                 </span>
               ) : null}
             </div>
 
             <div className="space-y-1 p-2">
-              <p className="truncate text-[11px] font-semibold text-slate-800">
+              <p className="truncate text-[11px] font-semibold text-slate-800 dark:text-slate-200">
                 {getFilename(item.path)}
               </p>
               <div className="flex items-center justify-between gap-1">

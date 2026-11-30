@@ -46,7 +46,7 @@ export function FormInput<T extends FieldValues>({
       {label ? (
         <label
           htmlFor={name}
-          className="block text-xs font-semibold text-slate-700"
+          className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
         >
           <span>{label}</span>
           {required ? <span className="ml-0.5 text-rose-500">*</span> : null}
@@ -82,7 +82,7 @@ export function FormInput<T extends FieldValues>({
         <p
           className={cn(
             "text-[11px]",
-            hasError ? "font-medium text-rose-500" : "text-slate-500"
+            hasError ? "font-medium text-rose-500" : "text-slate-500 dark:text-slate-400"
           )}
         >
           {captionText}

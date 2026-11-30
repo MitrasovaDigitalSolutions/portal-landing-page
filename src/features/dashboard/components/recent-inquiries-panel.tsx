@@ -17,15 +17,15 @@ export function RecentInquiriesPanel({
   newCount,
 }: RecentInquiriesPanelProps): React.JSX.Element {
   return (
-    <Card className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs lg:col-span-8">
-      <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/60 px-4 py-3">
+    <Card className="flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card shadow-2xs lg:col-span-8">
+      <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/70 px-4 py-3">
         <div className="flex items-center gap-2">
           <Inbox className="size-4 text-primary" />
-          <span className="text-xs font-bold text-slate-900">
+          <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
             Kotak Masuk & Konsultasi ({totalCount})
           </span>
           {newCount > 0 ? (
-            <span className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+            <span className="rounded-md border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
               {newCount} Baru
             </span>
           ) : null}
@@ -45,7 +45,7 @@ export function RecentInquiriesPanel({
         </div>
       ) : (
         <Scrollable className="max-h-[304px] flex-1">
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
             {inquiries.map((inquiry) => (
               <RecentInquiryRow key={inquiry.id} inquiry={inquiry} />
             ))}

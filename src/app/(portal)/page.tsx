@@ -53,7 +53,7 @@ export default async function DashboardPage(): Promise<React.JSX.Element> {
             {isSuperadmin ? (
               <Link
                 href="/users?tab=sites"
-                className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50"
+                className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-2xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/80"
               >
                 <Network className="size-3.5 text-primary" />
                 <span>Situs & Pengguna</span>
@@ -61,14 +61,14 @@ export default async function DashboardPage(): Promise<React.JSX.Element> {
             ) : null}
             <Link
               href="/settings"
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-2xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/80"
             >
               <Settings className="size-3.5 text-primary" />
               <span>Pengaturan Situs</span>
             </Link>
             <Link
               href="/pages"
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-2xs transition-opacity hover:opacity-95"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-primary-solid px-3 text-xs font-semibold text-white shadow-2xs transition-opacity hover:opacity-95"
             >
               <Layers className="size-3.5" />
               <span>Kelola Halaman</span>

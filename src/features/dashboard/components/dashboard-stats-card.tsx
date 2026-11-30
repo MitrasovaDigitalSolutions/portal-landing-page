@@ -24,16 +24,16 @@ export function DashboardStatsCard({
 }: DashboardStatsCardProps): React.JSX.Element {
   return (
     <Link href={href} className="group block">
-      <Card className="flex flex-row items-center justify-between gap-3.5 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-all duration-150 group-hover:border-primary/40 group-hover:shadow-sm">
+      <Card className="flex flex-row items-center justify-between gap-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-3.5 shadow-2xs transition-all duration-150 group-hover:border-primary/40 group-hover:shadow-sm">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-2xs">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-solid text-white shadow-2xs">
             <Icon className="size-4.5" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-slate-500">
+            <p className="truncate text-xs font-semibold text-slate-500 dark:text-slate-400">
               {label}
             </p>
-            <p className="mt-0.5 truncate text-base font-extrabold tracking-tight text-slate-900">
+            <p className="mt-0.5 truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
               {value}
             </p>
             {sublabel ? (
@@ -45,13 +45,13 @@ export function DashboardStatsCard({
         </div>
 
         {badge ? (
-          <span className="shrink-0 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-600">
+          <span className="shrink-0 rounded-md border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 text-[11px] font-bold text-rose-600 dark:text-rose-400">
             {badge}
           </span>
         ) : null}
 
         {!badge && moduleDisabled ? (
-          <span className="shrink-0 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+          <span className="shrink-0 rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
             Nonaktif
           </span>
         ) : null}

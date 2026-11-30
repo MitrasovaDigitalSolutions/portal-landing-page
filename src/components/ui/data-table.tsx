@@ -195,11 +195,11 @@ function DataTableToolbar({
   }
 
   return (
-    <div className="flex flex-col gap-3 border-b border-slate-100 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-slate-100 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-card">
       <div className="flex flex-1 flex-wrap items-center gap-2.5">
         {showSearch && (
           <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
             <input
               type="text"
               value={search}
@@ -207,7 +207,7 @@ function DataTableToolbar({
                 onSearchChange(e.target.value);
               }}
               placeholder={searchPlaceholder}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/60 pr-8 pl-9 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/20"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/60 pr-8 pl-9 text-base text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/20 sm:text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
             />
             {search.length > 0 && (
               <button
@@ -216,7 +216,7 @@ function DataTableToolbar({
                 onClick={() => {
                   onSearchChange("");
                 }}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-700 hover:text-slate-600"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -228,7 +228,7 @@ function DataTableToolbar({
 
       <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
         {toolbarRight}
-        <span className="inline-flex h-7 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+        <span className="inline-flex h-7 items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-2.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
           Total: {totalItems}
         </span>
       </div>
@@ -255,7 +255,7 @@ function SortableHeaderContent<TData extends RowData>({
     <button
       type="button"
       onClick={header.column.getToggleSortingHandler()}
-      className="group inline-flex cursor-pointer items-center gap-1.5 text-left font-bold tracking-wider uppercase transition-colors hover:text-slate-900"
+      className="group inline-flex cursor-pointer items-center gap-1.5 text-left font-bold tracking-wider uppercase transition-colors hover:text-slate-900 dark:hover:text-slate-100"
     >
       <span>{renderHeader(header)}</span>
       {getSortDirectionIcon(sorted)}
@@ -348,14 +348,14 @@ function DataTablePaginationFooter({
   }));
 
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+    <div className="flex flex-col gap-3 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
         <span className="tabular-nums">
           Menampilkan{" "}
-          <strong className="font-semibold text-slate-800">
+          <strong className="font-semibold text-slate-800 dark:text-slate-200">
             {startItem}–{endItem}
           </strong>{" "}
-          dari <strong className="font-semibold text-slate-800">{totalItems}</strong> data
+          dari <strong className="font-semibold text-slate-800 dark:text-slate-200">{totalItems}</strong> data
         </span>
         {onPageSizeChange && (
           <div className="w-28">
@@ -374,7 +374,7 @@ function DataTablePaginationFooter({
       </div>
 
       {safeTotalPages > 1 && (
-        <div className="flex items-center gap-1 self-end sm:self-auto">
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
           <button
             type="button"
             disabled={currentPage <= 1}
@@ -382,37 +382,43 @@ function DataTablePaginationFooter({
               onPageChange(currentPage - 1);
             }}
             aria-label="Halaman sebelumnya"
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:size-8 dark:border-slate-700 dark:bg-card dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          {pages.map((p, idx) =>
-            p === "ellipsis" ? (
-              <span
-                key={`ellipsis-${idx}`}
-                className="inline-flex size-8 items-center justify-center text-xs text-slate-400"
-              >
-                …
-              </span>
-            ) : (
-              <button
-                key={p}
-                type="button"
-                onClick={() => {
-                  onPageChange(p);
-                }}
-                className={cn(
-                  "inline-flex size-8 items-center justify-center rounded-lg text-xs font-semibold tabular-nums transition-colors",
-                  p === currentPage
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                )}
-              >
-                {p}
-              </button>
-            )
-          )}
+          <span className="px-2 text-xs font-semibold text-slate-600 tabular-nums sm:hidden dark:text-slate-300">
+            Hal {currentPage} / {safeTotalPages}
+          </span>
+
+          <div className="hidden items-center gap-1 sm:flex">
+            {pages.map((p, idx) =>
+              p === "ellipsis" ? (
+                <span
+                  key={`ellipsis-${idx}`}
+                  className="inline-flex size-8 items-center justify-center text-xs text-slate-400"
+                >
+                  …
+                </span>
+              ) : (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => {
+                    onPageChange(p);
+                  }}
+                  className={cn(
+                    "inline-flex size-8 items-center justify-center rounded-lg text-xs font-semibold tabular-nums transition-colors",
+                    p === currentPage
+                      ? "bg-primary-solid text-white shadow-xs"
+                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-card dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  )}
+                >
+                  {p}
+                </button>
+              )
+            )}
+          </div>
 
           <button
             type="button"
@@ -421,7 +427,7 @@ function DataTablePaginationFooter({
               onPageChange(currentPage + 1);
             }}
             aria-label="Halaman berikutnya"
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:size-8 dark:border-slate-700 dark:bg-card dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -546,7 +552,7 @@ export function DataTable<TData extends RowData>({
       <TableRow key={`skeleton-${rowIdx}`} className="hover:bg-transparent">
         {Array.from({ length: colSpan }, (_, cellIdx) => (
           <TableCell key={`skel-cell-${cellIdx}`}>
-            <div className="h-4 w-full max-w-[180px] animate-pulse rounded-md bg-slate-100" />
+            <div className="h-4 w-full max-w-[180px] animate-pulse rounded-md bg-slate-100 dark:bg-slate-800/80" />
           </TableCell>
         ))}
       </TableRow>
@@ -556,11 +562,11 @@ export function DataTable<TData extends RowData>({
       <TableRow className="hover:bg-transparent">
         <TableCell colSpan={colSpan} className="py-14 text-center">
           <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-400">
               {emptyIcon ?? <Inbox className="h-5 w-5" />}
             </div>
-            <p className="text-sm font-semibold text-slate-800">{emptyTitle}</p>
-            <p className="text-xs text-slate-500">{emptyDescription}</p>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">{emptyTitle}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{emptyDescription}</p>
           </div>
         </TableCell>
       </TableRow>
@@ -587,7 +593,7 @@ export function DataTable<TData extends RowData>({
           );
         })}
         {hasActions && (
-          <TableCell className="sticky right-0 z-10 bg-white shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.08)] transition-colors group-hover:bg-slate-50">
+          <TableCell className="sticky right-0 z-10 bg-white shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.08)] transition-colors group-hover:bg-slate-50 dark:bg-card dark:shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.45)] dark:group-hover:bg-slate-800/70">
             <DataTableRowActions
               row={row.original}
               onView={onView}
@@ -604,7 +610,7 @@ export function DataTable<TData extends RowData>({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs",
+        "overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-xs",
         className
       )}
     >
@@ -635,7 +641,7 @@ export function DataTable<TData extends RowData>({
                   );
                 })}
                 {hasActions && (
-                  <TableHead className="sticky right-0 z-10 w-28 bg-slate-50/95 text-right shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.08)]">
+                  <TableHead className="sticky right-0 z-10 w-28 bg-slate-50/95 text-right shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.08)] dark:bg-slate-900/95 dark:shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.45)]">
                     {actionColumnHeader}
                   </TableHead>
                 )}

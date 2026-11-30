@@ -23,18 +23,18 @@ export function buildBusinessUnitColumns(): DataTableColumnDef<BusinessUnitItem>
                 alt={item.name}
                 width={40}
                 height={40}
-                className="size-10 shrink-0 rounded-xl border border-slate-200 object-cover"
+                className="size-10 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 object-cover"
               />
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
                 <Store className="size-4" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.name}
               </p>
-              <p className="line-clamp-1 text-[11px] text-slate-500">
+              <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
                 {item.address ?? "Alamat belum diisi"}
               </p>
             </div>
@@ -82,7 +82,7 @@ export function buildBusinessUnitColumns(): DataTableColumnDef<BusinessUnitItem>
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),

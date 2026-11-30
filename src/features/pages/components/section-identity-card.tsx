@@ -19,12 +19,12 @@ export function SectionIdentityCard({
   onSelectType,
 }: SectionIdentityCardProps): React.JSX.Element {
   return (
-    <Card className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-      <div className="border-b border-slate-100 pb-3">
-        <h3 className="text-xs font-bold tracking-wide text-slate-800 uppercase">
+    <Card className="space-y-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card p-5 shadow-2xs">
+      <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3">
+        <h3 className="text-xs font-bold tracking-wide text-slate-800 dark:text-slate-200 uppercase">
           Identitas &amp; Konten Utama Section
         </h3>
-        <p className="mt-0.5 text-[11px] text-slate-500">
+        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
           Pilih tipe section terlebih dahulu agar form konfigurasi menyesuaikan
           struktur yang didukung landing page.
         </p>

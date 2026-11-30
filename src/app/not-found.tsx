@@ -7,13 +7,13 @@ export default function NotFound(): React.JSX.Element {
   return (
     <div className="flex min-h-[60vh] items-center justify-center py-20 text-center">
       <Container size="narrow">
-        <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-400">
           <FileQuestion className="size-10" />
         </div>
-        <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
           Halaman Tidak Ditemukan (404)
         </h1>
-        <p className="mt-3 text-sm text-slate-500 sm:text-base">
+        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
           Maaf, halaman portal yang Anda cari tidak tersedia atau tautan telah dipindahkan.
         </p>
         <div className="mt-8 flex justify-center">

@@ -120,10 +120,10 @@ export function ImageUpload({
       />
 
       {activePreviewUrl ? (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70">
+        <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
           <div
             className={cn(
-              "relative flex h-40 w-full items-center justify-center bg-slate-100/80 p-2",
+              "relative flex h-40 w-full items-center justify-center bg-slate-100/80 dark:bg-slate-800/80 p-2",
               previewClassName
             )}
           >
@@ -134,14 +134,14 @@ export function ImageUpload({
               className="max-h-full max-w-full rounded-lg object-contain"
             />
           </div>
-          <div className="flex items-center justify-between gap-2 border-t border-slate-200/80 bg-white px-3 py-2">
-            <div className="min-w-0 flex-1 text-[11px] text-slate-600">
+          <div className="flex items-center justify-between gap-2 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card px-3 py-2">
+            <div className="min-w-0 flex-1 text-[11px] text-slate-600 dark:text-slate-400">
               {value ? (
-                <span className="block truncate font-medium text-slate-800">
+                <span className="block truncate font-medium text-slate-800 dark:text-slate-200">
                   {value.name} ({formatFileSizeLabel(value.size)})
                 </span>
               ) : (
-                <span className="block truncate text-slate-500">
+                <span className="block truncate text-slate-500 dark:text-slate-400">
                   Gambar tersimpan saat ini
                 </span>
               )}
@@ -153,7 +153,7 @@ export function ImageUpload({
                 onClick={() => {
                   inputRef.current?.click();
                 }}
-                className="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-2.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Ganti</span>
@@ -164,7 +164,7 @@ export function ImageUpload({
                   disabled={disabled}
                   onClick={handleClearFile}
                   aria-label="Hapus gambar baru"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 text-[11px] font-semibold text-rose-600 transition-colors hover:bg-rose-100 disabled:opacity-50"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40 px-2 text-[11px] font-semibold text-rose-600 dark:text-rose-400 transition-colors hover:bg-rose-100 dark:hover:bg-rose-950/50 disabled:opacity-50"
                 >
                   <Trash2 className="h-3 w-3" />
                 </button>
@@ -192,14 +192,14 @@ export function ImageUpload({
             handleSelectFile(e.dataTransfer.files[0]);
           }}
           className={cn(
-            "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/50 px-4 py-6 text-center transition-all outline-none",
+            "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 px-4 py-6 text-center transition-all outline-none",
             "hover:border-primary/50 hover:bg-primary/5 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20",
             isDragging && "border-primary bg-primary/10",
-            invalid && "border-rose-400 bg-rose-50/40",
+            invalid && "border-rose-400 bg-rose-50/40 dark:bg-rose-950/40",
             disabled && "cursor-not-allowed opacity-60"
           )}
         >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-white text-primary shadow-xs ring-1 ring-slate-200/80">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-white dark:bg-card text-primary shadow-xs ring-1 ring-slate-200/80">
             {isDragging ? (
               <Upload className="h-4 w-4" />
             ) : (
@@ -207,7 +207,7 @@ export function ImageUpload({
             )}
           </span>
           <span className="space-y-0.5 text-xs">
-            <span className="block font-semibold text-slate-700">
+            <span className="block font-semibold text-slate-700 dark:text-slate-300">
               Klik atau seret gambar ke sini
             </span>
             <span className="block text-[11px] text-slate-400">
@@ -309,7 +309,7 @@ export function MultiImageUpload({
 
       {existingImages.length > 0 ? (
         <div className="space-y-1">
-          <p className="text-[11px] font-medium text-slate-500">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
             Galeri tersimpan ({existingImages.length} foto)
           </p>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -319,7 +319,7 @@ export function MultiImageUpload({
               return (
                 <div
                   key={img.id}
-                  className="aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+                  className="aspect-square overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -338,7 +338,7 @@ export function MultiImageUpload({
         {files.map((file, idx) => (
           <div
             key={`${file.name}-${idx}`}
-            className="group relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+            className="group relative aspect-square overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80"
           >
             {previews[idx] ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -372,13 +372,13 @@ export function MultiImageUpload({
               inputRef.current?.click();
             }}
             className={cn(
-              "flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/50 p-2 text-center transition-colors",
+              "flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 p-2 text-center transition-colors",
               "hover:border-primary/50 hover:bg-primary/5 disabled:cursor-not-allowed opacity-90",
               invalid && "border-rose-400"
             )}
           >
             <ImagePlus className="h-5 w-5 text-primary" />
-            <span className="text-[11px] font-semibold text-slate-600">
+            <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
               Tambah Foto
             </span>
           </button>

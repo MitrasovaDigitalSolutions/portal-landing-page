@@ -30,7 +30,7 @@ export function PreviewGeneric({
 
   if (!data.title && paragraphs.length === 0 && !imageSrc) {
     return (
-      <div className="bg-white p-10 text-center text-xs text-slate-400">
+      <div className="bg-white dark:bg-card p-10 text-center text-xs text-slate-400">
         Isi judul, deskripsi konten, atau pilih gambar untuk melihat pratinjau section ini.
       </div>
     );
@@ -39,7 +39,7 @@ export function PreviewGeneric({
   const hasTwoColumns = !compact && Boolean(imageSrc);
 
   return (
-    <div className={cn("bg-white", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-white dark:bg-card", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div
         className={cn(
           "grid items-center gap-8",
@@ -59,7 +59,7 @@ export function PreviewGeneric({
           {data.title ? (
             <h2
               className={cn(
-                "font-extrabold tracking-tight text-slate-900",
+                "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
                 compact ? "text-xl" : "text-3xl"
               )}
             >
@@ -68,7 +68,7 @@ export function PreviewGeneric({
           ) : null}
 
           {paragraphs.length > 0 ? (
-            <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
+            <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
@@ -77,7 +77,7 @@ export function PreviewGeneric({
 
           {ctaLabel ? (
             <div className="mt-5">
-              <span className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-5 text-xs font-bold text-white">
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary-solid px-5 text-xs font-bold text-white">
                 <span>{ctaLabel}</span>
                 <ArrowUpRight className="size-3.5" />
               </span>
@@ -88,7 +88,7 @@ export function PreviewGeneric({
         {imageSrc ? (
           <div
             className={cn(
-              "relative aspect-16/10 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100",
+              "relative aspect-16/10 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80",
               hasTwoColumns && "col-span-5"
             )}
           >

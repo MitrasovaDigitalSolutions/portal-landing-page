@@ -41,11 +41,11 @@ export function SectionEditorToolbar({
   onViewModeChange,
 }: SectionEditorToolbarProps): React.JSX.Element {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-xs">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card px-4 py-3 shadow-xs">
       <div className="flex flex-wrap items-center gap-2.5">
         <Link
           href={`/pages/${pageId}`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
         >
           <ArrowLeft className="size-3.5" />
           <span>Kembali</span>
@@ -70,7 +70,7 @@ export function SectionEditorToolbar({
         <div
           role="group"
           aria-label="Mode tampilan editor"
-          className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-0.5"
+          className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/80 p-0.5"
         >
           {VIEW_MODES.map((mode) => {
             const Icon = mode.icon;
@@ -85,8 +85,8 @@ export function SectionEditorToolbar({
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all",
                   isSelected
-                    ? "bg-white text-primary shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-card text-primary shadow-2xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                 )}
               >
                 <Icon className="size-3.5" />
@@ -100,7 +100,7 @@ export function SectionEditorToolbar({
           variant="outline"
           nativeButton={false}
           render={<Link href={`/pages/${pageId}`} />}
-          className="h-9 rounded-xl border-slate-200 px-3.5 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl border-slate-200 dark:border-slate-800 px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300"
         >
           Batal
         </Button>

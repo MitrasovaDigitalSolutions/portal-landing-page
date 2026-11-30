@@ -103,7 +103,7 @@ export function PreviewHeroSlides({
           {view.showPrimary ? (
             <span
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl bg-primary font-bold text-white shadow-md",
+                "inline-flex items-center gap-2 rounded-xl bg-primary-solid font-bold text-white shadow-md",
                 compact ? "h-9 px-4 text-xs" : "h-11 px-6 text-sm"
               )}
             >
@@ -154,7 +154,7 @@ export function PreviewHeroSlides({
               onClick={() => {
                 setSlideIdx((safeIdx - 1 + slides.length) % slides.length);
               }}
-              className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 hover:bg-white/20"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 hover:bg-white/20 dark:hover:bg-slate-800"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -164,7 +164,7 @@ export function PreviewHeroSlides({
               onClick={() => {
                 setSlideIdx((safeIdx + 1) % slides.length);
               }}
-              className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 hover:bg-white/20"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 hover:bg-white/20 dark:hover:bg-slate-800"
             >
               <ChevronRight className="size-4" />
             </button>

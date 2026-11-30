@@ -44,7 +44,7 @@ export default async function ServicesPage(): Promise<React.JSX.Element> {
       />
 
       <Tabs defaultValue="services" className="w-full">
-        <TabsList className="mb-4 h-10 rounded-xl bg-slate-100 p-1">
+        <TabsList className="no-scrollbar mb-4 h-10 w-full flex-nowrap justify-start overflow-x-auto rounded-xl bg-slate-100 p-1 sm:w-fit dark:bg-slate-800/80">
           <TabsTrigger value="services" className="rounded-lg px-4 text-xs font-semibold sm:text-sm">
             Daftar Layanan ({services.length})
           </TabsTrigger>

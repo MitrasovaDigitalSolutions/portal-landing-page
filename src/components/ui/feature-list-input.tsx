@@ -83,14 +83,14 @@ export function FeatureListInput({
     <div
       data-invalid={invalid ? "true" : undefined}
       className={cn(
-        "space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/50 p-3 transition-colors",
+        "space-y-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/70 p-3 transition-colors",
         "data-[invalid=true]:border-rose-500 data-[invalid=true]:ring-3 data-[invalid=true]:ring-rose-500/20",
         disabled && "opacity-60",
         className
       )}
     >
       {value.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-200 bg-white/80 px-3.5 py-3 text-center text-xs text-slate-500">
+        <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card/80 px-3.5 py-3 text-center text-xs text-slate-500 dark:text-slate-400">
           {emptyHint}
         </div>
       ) : (
@@ -98,7 +98,7 @@ export function FeatureListInput({
           {value.map((item, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-2.5 py-1.5 transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
             >
               <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[11px] font-bold text-primary tabular-nums">
                 {idx + 1}
@@ -118,7 +118,7 @@ export function FeatureListInput({
                     handleRemoveItem(idx);
                   }
                 }}
-                className="h-7 min-w-0 flex-1 bg-transparent text-xs font-medium text-slate-800 outline-none placeholder:font-normal placeholder:text-slate-400 disabled:cursor-not-allowed"
+                className="h-7 min-w-0 flex-1 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-200 outline-none placeholder:font-normal placeholder:text-slate-400 disabled:cursor-not-allowed"
               />
 
               <div className="flex shrink-0 items-center gap-0.5">
@@ -129,7 +129,7 @@ export function FeatureListInput({
                   onClick={() => {
                     handleMoveItem(idx, -1);
                   }}
-                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:pointer-events-none disabled:opacity-30"
+                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 disabled:pointer-events-none disabled:opacity-30"
                 >
                   <ChevronUp className="size-3.5" />
                 </button>
@@ -140,7 +140,7 @@ export function FeatureListInput({
                   onClick={() => {
                     handleMoveItem(idx, 1);
                   }}
-                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:pointer-events-none disabled:opacity-30"
+                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 disabled:pointer-events-none disabled:opacity-30"
                 >
                   <ChevronDown className="size-3.5" />
                 </button>
@@ -151,7 +151,7 @@ export function FeatureListInput({
                   onClick={() => {
                     handleRemoveItem(idx);
                   }}
-                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:pointer-events-none disabled:opacity-30"
+                  className="inline-flex size-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 disabled:pointer-events-none disabled:opacity-30"
                 >
                   <Trash2 className="size-3.5" />
                 </button>
@@ -183,7 +183,7 @@ export function FeatureListInput({
                 handleAddDraft();
               }
             }}
-            className="h-9 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-8.5 text-xs text-slate-800 transition-all outline-none placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-slate-100"
+            className="h-9 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card pr-3 pl-8.5 text-xs text-slate-800 dark:text-slate-200 transition-all outline-none placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-slate-100"
           />
         </div>
         <button

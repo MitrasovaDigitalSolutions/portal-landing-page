@@ -29,19 +29,19 @@ export function buildArticleColumns(
                 alt={item.title}
                 width={40}
                 height={40}
-                className="size-10 shrink-0 rounded-xl border border-slate-200 object-cover"
+                className="size-10 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 object-cover"
               />
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
                 <Newspaper className="size-4" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.title}
               </p>
               {item.excerpt ? (
-                <p className="line-clamp-1 text-[11px] text-slate-500">
+                <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
                   {item.excerpt}
                 </p>
               ) : null}
@@ -71,7 +71,7 @@ export function buildArticleColumns(
     {
       accessorKey: "published_at",
       header: "Terbit",
-      meta: { cellClassName: "whitespace-nowrap text-slate-500" },
+      meta: { cellClassName: "whitespace-nowrap text-slate-500 dark:text-slate-400" },
       cell: ({ row }) => (
         <span>
           {row.original.published_at

@@ -24,18 +24,18 @@ export function buildBranchColumns(): DataTableColumnDef<BranchItem>[] {
                 alt={item.name}
                 width={40}
                 height={40}
-                className="size-10 shrink-0 rounded-xl border border-slate-200 object-cover"
+                className="size-10 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 object-cover"
               />
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-400">
                 <Building className="size-4" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.name}
               </p>
-              <p className="flex items-center gap-1 truncate text-[11px] text-slate-500">
+              <p className="flex items-center gap-1 truncate text-[11px] text-slate-500 dark:text-slate-400">
                 <MapPin className="size-3 shrink-0" />
                 <span className="truncate">{item.address}</span>
               </p>
@@ -55,13 +55,13 @@ export function buildBranchColumns(): DataTableColumnDef<BranchItem>[] {
         return (
           <div className="space-y-0.5 text-xs">
             {whatsapp ? (
-              <span className="flex items-center gap-1.5 font-medium text-emerald-700">
-                <MessageCircle className="size-3.5 shrink-0 text-emerald-600" />
+              <span className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
+                <MessageCircle className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 {whatsapp}
               </span>
             ) : null}
             {phone ? (
-              <span className="flex items-center gap-1.5 text-slate-700">
+              <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                 <Phone className="size-3.5 shrink-0 text-slate-400" />
                 {phone}
               </span>
@@ -97,7 +97,7 @@ export function buildBranchColumns(): DataTableColumnDef<BranchItem>[] {
       header: "Urutan",
       meta: { headerClassName: "w-24", cellClassName: "tabular-nums" },
       cell: ({ row }) => (
-        <span className="font-semibold text-slate-600">
+        <span className="font-semibold text-slate-600 dark:text-slate-400">
           #{row.original.order}
         </span>
       ),

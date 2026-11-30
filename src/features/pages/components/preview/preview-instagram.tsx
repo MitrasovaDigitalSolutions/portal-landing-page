@@ -33,10 +33,10 @@ export function PreviewInstagram({
     `Menampilkan ${posts.length} postingan pilihan dari akun @${handle}.`;
 
   return (
-    <div className={cn("bg-[#F7F9F7]", compact ? "px-5 py-6" : "px-10 py-10")}>
+    <div className={cn("bg-surface-subtle", compact ? "px-5 py-6" : "px-10 py-10")}>
       <div
         className={cn(
-          "mb-6 flex justify-between gap-4 border-b border-slate-200/80 pb-5",
+          "mb-6 flex justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5",
           compact ? "flex-col items-start" : "flex-row items-end"
         )}
       >
@@ -49,16 +49,16 @@ export function PreviewInstagram({
           </div>
           <h2
             className={cn(
-              "font-extrabold tracking-tight text-slate-900",
+              "font-extrabold tracking-tight text-slate-900 dark:text-slate-100",
               compact ? "text-xl" : "text-2xl"
             )}
           >
             {title}
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600">{body}</p>
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{body}</p>
         </div>
 
-        <span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-800">
+        <span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-card px-4 text-xs font-bold text-slate-800 dark:text-slate-200">
           <Camera className="size-4 text-primary" />
           <span>Ikuti @{handle}</span>
           <ExternalLink className="size-3.5" />
@@ -72,18 +72,18 @@ export function PreviewInstagram({
             return (
               <div
                 key={idx}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card p-4 shadow-2xs"
               >
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
                     <Camera className="size-3.5 text-primary" />
                     @{handle}
                   </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 uppercase">
+                  <span className="rounded bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase">
                     {isReel ? "Reel" : "Post"}
                   </span>
                 </div>
-                <p className="my-4 truncate font-mono text-[11px] text-slate-500">
+                <p className="my-4 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
                   {postUrl}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
@@ -95,7 +95,7 @@ export function PreviewInstagram({
           })}
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed border-slate-200 bg-white py-6 text-center text-xs text-slate-400">
+        <p className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-card py-6 text-center text-xs text-slate-400">
           Profil: <span className="font-mono">{profileUrl}</span> — tambahkan URL
           postingan untuk pratinjau kartu feed.
         </p>

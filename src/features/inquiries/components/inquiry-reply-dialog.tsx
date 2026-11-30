@@ -79,12 +79,12 @@ export function InquiryReplyDialog({
     >
       {inquiry ? (
         <div className="space-y-4">
-          <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs">
+          <div className="space-y-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-bold text-slate-900">
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {inquiry.name}
               </span>
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1">
                   <Phone className="size-3 text-slate-400" />
                   {inquiry.phone}
@@ -98,10 +98,10 @@ export function InquiryReplyDialog({
               </div>
             </div>
 
-            <div className="font-semibold text-slate-700">
+            <div className="font-semibold text-slate-700 dark:text-slate-300">
               Subjek: {inquiry.subject ?? "Konsultasi Layanan"}
             </div>
-            <p className="whitespace-pre-wrap leading-relaxed text-slate-600">
+            <p className="whitespace-pre-wrap leading-relaxed text-slate-600 dark:text-slate-400">
               {inquiry.message}
             </p>
             {attachmentHref ? (
@@ -136,7 +136,7 @@ export function InquiryReplyDialog({
               onSubmit={(event) => {
                 void handleSubmit(event);
               }}
-              className="space-y-4 border-t border-slate-100 pt-4"
+              className="space-y-4 border-t border-slate-100 dark:border-slate-800/80 pt-4"
             >
               <FormInputOption<InquiryStatusValues>
                 name="status"

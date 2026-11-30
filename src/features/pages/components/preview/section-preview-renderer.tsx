@@ -24,14 +24,14 @@ export function SectionPreviewRenderer({
 
   if (!key) {
     return (
-      <div className="flex flex-col items-center justify-center gap-2 bg-slate-50/70 px-6 py-16 text-center">
-        <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-200/70 text-slate-400">
+      <div className="flex flex-col items-center justify-center gap-2 bg-slate-50/70 dark:bg-slate-900/70 px-6 py-16 text-center">
+        <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-200/70 dark:bg-slate-700/80 text-slate-400">
           <Layers className="size-5" />
         </div>
-        <p className="text-xs font-bold text-slate-700">
+        <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
           Pilih Tipe Section terlebih dahulu
         </p>
-        <p className="max-w-xs text-[11px] text-slate-500">
+        <p className="max-w-xs text-[11px] text-slate-500 dark:text-slate-400">
           Begitu tipe dipilih, pratinjau tampilan di landing page akan muncul secara real-time di sini.
         </p>
       </div>

@@ -19,10 +19,10 @@ export function buildSiteColumns(): DataTableColumnDef<ManagedSite>[] {
               <Building2 className="size-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                 {item.name}
               </p>
-              <code className="text-[11px] text-slate-500">/{item.slug}</code>
+              <code className="text-[11px] text-slate-500 dark:text-slate-400">/{item.slug}</code>
             </div>
           </div>
         );
@@ -37,7 +37,7 @@ export function buildSiteColumns(): DataTableColumnDef<ManagedSite>[] {
           return <span className="text-slate-400">—</span>;
         }
         return (
-          <span className="inline-flex items-center gap-1.5 text-slate-700">
+          <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
             <Globe className="size-3.5 text-slate-400" />
             <span>{domain}</span>
           </span>

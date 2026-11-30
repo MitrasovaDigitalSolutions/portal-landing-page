@@ -100,12 +100,12 @@ export function ArticleEditorForm({
   });
 
   const titleSlot = (
-    <div className="mb-6 border-b border-slate-100 pb-4">
+    <div className="mb-6 border-b border-slate-100 dark:border-slate-800/80 pb-4">
       <input
         type="text"
         {...methods.register("title")}
         placeholder="Judul Artikel Tanpa Nama..."
-        className="w-full bg-transparent text-2xl font-extrabold tracking-tight text-slate-900 outline-none placeholder:text-slate-300 sm:text-3xl"
+        className="w-full bg-transparent text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-300 sm:text-3xl"
       />
       {titleError ? (
         <p className="mt-1.5 text-xs font-medium text-rose-500">{titleError}</p>
@@ -121,11 +121,11 @@ export function ArticleEditorForm({
         }}
         className="space-y-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card px-4 py-3 shadow-xs">
           <div className="flex items-center gap-3">
             <Link
               href="/articles"
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
             >
               <ArrowLeft className="size-3.5" />
               <span>Kembali</span>
@@ -142,7 +142,7 @@ export function ArticleEditorForm({
                 methods.setValue("status", "draft", { shouldDirty: true });
                 void submitForm();
               }}
-              className="h-9 gap-1.5 rounded-xl border-slate-200 px-3.5 text-xs font-semibold text-slate-700"
+              className="h-9 gap-1.5 rounded-xl border-slate-200 dark:border-slate-800 px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
               <Save className="size-3.5" />
               <span>Simpan Draft</span>

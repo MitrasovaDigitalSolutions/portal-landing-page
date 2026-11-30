@@ -119,16 +119,16 @@ export function MediaPickerDialog({
   let bodyContent: React.ReactNode;
   if (mediaQuery.isLoading) {
     bodyContent = (
-      <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+      <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500 dark:text-slate-400">
         <Loader2 className="size-4 animate-spin text-primary" />
         <span>Memuat daftar media...</span>
       </div>
     );
   } else if (filteredItems.length === 0) {
     bodyContent = (
-      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 py-10 text-center">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 py-10 text-center">
         <Images className="size-6 text-slate-400" />
-        <p className="text-xs font-semibold text-slate-700">
+        <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
           {cleanSearch
             ? "Tidak ada gambar yang sesuai pencarian."
             : "Belum ada gambar di galeri media tenant ini."}
