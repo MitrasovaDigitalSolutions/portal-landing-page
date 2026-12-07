@@ -74,7 +74,7 @@ export function PreviewAbout({
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white dark:via-card to-sky-50/50 p-4 shadow-2xs"
+                  className="rounded-2xl border border-primary/15 dark:border-slate-800 bg-gradient-to-br from-primary/5 via-white to-sky-50/50 dark:from-primary/10 dark:via-card dark:to-slate-900/80 p-4 shadow-2xs"
                 >
                   <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Award className="size-4" />
@@ -94,7 +94,7 @@ export function PreviewAbout({
         {imageSrc ? (
           <div
             className={cn(
-              "relative aspect-16/10 overflow-hidden rounded-2xl border-4 border-white bg-slate-100 dark:bg-slate-800/80 shadow-lg",
+              "relative aspect-16/10 overflow-hidden rounded-2xl border-4 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 shadow-lg",
               hasTwoColumns && "col-span-6"
             )}
           >

@@ -199,7 +199,7 @@ export function ImageUpload({
             disabled && "cursor-not-allowed opacity-60"
           )}
         >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-white dark:bg-card text-primary shadow-xs ring-1 ring-slate-200/80">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-white dark:bg-card text-primary shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700/80">
             {isDragging ? (
               <Upload className="h-4 w-4" />
             ) : (

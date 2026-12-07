@@ -23,7 +23,7 @@ export function TenantSwitcherSearch({
           }}
           placeholder="Cari tenant atau slug..."
           aria-label="Cari tenant"
-          className="h-7 w-full rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 pr-7 pl-7.5 text-xs text-slate-800 dark:text-slate-200 outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
+          className="h-7 w-full rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 pr-7 pl-7.5 text-xs text-slate-800 dark:text-slate-200 outline-none placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-primary/15"
         />
         {value.length > 0 ? (
           <button

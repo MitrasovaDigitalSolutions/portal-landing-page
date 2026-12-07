@@ -53,10 +53,10 @@ export function BrandColorField(): React.JSX.Element {
               }}
               style={{ backgroundColor: preset.hex }}
               className={cn(
-                "size-6 rounded-full border-2 border-white shadow-xs ring-1 transition-transform hover:scale-110",
+                "size-6 rounded-full border-2 border-white dark:border-slate-900 shadow-xs ring-1 transition-transform hover:scale-110",
                 activeHex.toLowerCase() === preset.hex
-                  ? "scale-110 ring-2 ring-slate-900"
-                  : "ring-slate-200"
+                  ? "scale-110 ring-2 ring-slate-900 dark:ring-slate-100"
+                  : "ring-slate-200 dark:ring-slate-700"
               )}
             />
           ))}

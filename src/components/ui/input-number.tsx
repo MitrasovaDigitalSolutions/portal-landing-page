@@ -293,7 +293,7 @@ export function InputNumberStepper({
         onClick={handleDecrement}
         aria-label="Kurangi nilai"
         className={cn(
-          "flex h-full shrink-0 items-center justify-center border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
+          "flex h-full shrink-0 items-center justify-center border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 dark:active:bg-slate-700/70 disabled:cursor-not-allowed disabled:opacity-40",
           STEPPER_BTN_SIZES[size]
         )}
       >
@@ -348,7 +348,7 @@ export function InputNumberStepper({
         onClick={handleIncrement}
         aria-label="Tambah nilai"
         className={cn(
-          "flex h-full shrink-0 items-center justify-center border-l border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40",
+          "flex h-full shrink-0 items-center justify-center border-l border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 active:bg-slate-200/70 dark:active:bg-slate-700/70 disabled:cursor-not-allowed disabled:opacity-40",
           STEPPER_BTN_SIZES[size]
         )}
       >
