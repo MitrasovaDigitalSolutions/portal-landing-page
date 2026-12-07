@@ -8,7 +8,9 @@ import { FormSwitch } from "@/components/forms/form-switch";
 import type { ServiceFormValues } from "@/features/services/schemas/service.schemas";
 import {
   formatServiceCurrencyPreview,
+  getDocumentExtensionLabel,
   hasServiceBodyContent,
+  hasServiceDocument,
 } from "@/features/services/utils/service-form";
 import type { ServiceItem, ServiceType } from "@/types/cms.types";
 
@@ -17,37 +19,54 @@ interface ServiceEditorSidebarProps {
   types: ServiceType[];
 }
 
-export function ServiceEditorSidebar({
-  service,
-  types,
-}: ServiceEditorSidebarProps): React.JSX.Element {
-  const { control } = useFormContext<ServiceFormValues>();
-  const [name, serviceTypeId, shortDesc, features, body, price, priceNote, thumb, images] =
-    useWatch({
-      control,
-      name: [
-        "name",
-        "service_type_id",
-        "short_desc",
-        "features",
-        "body",
-        "price",
-        "price_note",
-        "thumbnail",
-        "images",
-      ],
-    });
+interface ChecklistEntry {
+  label: string;
+  done: boolean;
+  meta: string;
+}
 
-  const typeOptions = types.map((typeItem) => ({
-    value: String(typeItem.id),
-    label: typeItem.name,
-  }));
-
+function buildServiceChecklist(params: {
+  service: ServiceItem | null;
+  name: string;
+  serviceTypeId: string;
+  shortDesc: string;
+  features: string[];
+  body: string;
+  price: number | null;
+  priceNote: string;
+  thumb: File | null;
+  images: File[];
+  documentFile: File | null;
+  removeDocument: boolean;
+}): ChecklistEntry[] {
+  const {
+    service,
+    name,
+    serviceTypeId,
+    shortDesc,
+    features,
+    body,
+    price,
+    priceNote,
+    thumb,
+    images,
+    documentFile,
+    removeDocument,
+  } = params;
   const featureCount = features.filter((item) => item.trim().length > 0).length;
   const existingThumb = service?.thumbnail_url ?? service?.thumbnail_path ?? null;
   const hasThumb = thumb instanceof File || Boolean(existingThumb);
   const hasBody = hasServiceBodyContent(body);
   const pricePreview = formatServiceCurrencyPreview(price, priceNote);
+  const hasDocument = hasServiceDocument(service, documentFile, removeDocument);
+  let documentMeta = "Opsional";
+  if (documentFile instanceof File) {
+    documentMeta = getDocumentExtensionLabel(documentFile.name);
+  } else if (hasDocument) {
+    documentMeta = getDocumentExtensionLabel(
+      service?.document_path ?? service?.document_url
+    );
+  }
 
   const existingGalleryCount =
     service?.image_urls && service.image_urls.length > 0
@@ -55,40 +74,72 @@ export function ServiceEditorSidebar({
       : (service?.images?.length ?? 0);
   const galleryCount = images.length > 0 ? images.length : existingGalleryCount;
 
-  const checklist = [
+  return [
     { label: "Nama Layanan", done: name.trim().length > 0, meta: "Wajib" },
     { label: "Tipe Layanan", done: Boolean(serviceTypeId), meta: "Wajib" },
-    {
-      label: "Ringkasan Singkat",
-      done: shortDesc.trim().length > 0,
-      meta: "Wajib",
-    },
-    {
-      label: "Fitur Keunggulan",
-      done: featureCount > 0,
-      meta: `${featureCount} poin`,
-    },
-    {
-      label: "Foto Thumbnail",
-      done: hasThumb,
-      meta: hasThumb ? "Siap" : "Belum ada",
-    },
-    {
-      label: "Galeri Foto",
-      done: galleryCount > 0,
-      meta: galleryCount > 0 ? `${galleryCount} foto` : "Opsional",
-    },
-    {
-      label: "Deskripsi Lengkap",
-      done: hasBody,
-      meta: hasBody ? "Terisi" : "Opsional",
-    },
-    {
-      label: "Harga Mulai",
-      done: Boolean(pricePreview),
-      meta: pricePreview ?? "Opsional",
-    },
+    { label: "Ringkasan Singkat", done: shortDesc.trim().length > 0, meta: "Wajib" },
+    { label: "Fitur Keunggulan", done: featureCount > 0, meta: `${featureCount} poin` },
+    { label: "Foto Thumbnail", done: hasThumb, meta: hasThumb ? "Siap" : "Belum ada" },
+    { label: "Galeri Foto", done: galleryCount > 0, meta: galleryCount > 0 ? `${galleryCount} foto` : "Opsional" },
+    { label: "Deskripsi Lengkap", done: hasBody, meta: hasBody ? "Terisi" : "Opsional" },
+    { label: "Harga Mulai", done: Boolean(pricePreview), meta: pricePreview ?? "Opsional" },
+    { label: "Dokumen Lampiran", done: hasDocument, meta: documentMeta },
   ];
+}
+
+export function ServiceEditorSidebar({
+  service,
+  types,
+}: ServiceEditorSidebarProps): React.JSX.Element {
+  const { control } = useFormContext<ServiceFormValues>();
+  const [
+    name,
+    serviceTypeId,
+    shortDesc,
+    features,
+    body,
+    price,
+    priceNote,
+    thumb,
+    images,
+    documentFile,
+    removeDocument,
+  ] = useWatch({
+    control,
+    name: [
+      "name",
+      "service_type_id",
+      "short_desc",
+      "features",
+      "body",
+      "price",
+      "price_note",
+      "thumbnail",
+      "images",
+      "document",
+      "remove_document",
+    ],
+  });
+
+  const typeOptions = types.map((typeItem) => ({
+    value: String(typeItem.id),
+    label: typeItem.name,
+  }));
+
+  const checklist = buildServiceChecklist({
+    service,
+    name,
+    serviceTypeId,
+    shortDesc,
+    features,
+    body,
+    price,
+    priceNote,
+    thumb,
+    images,
+    documentFile,
+    removeDocument,
+  });
 
   return (
     <aside className="space-y-4 xl:sticky xl:top-20">

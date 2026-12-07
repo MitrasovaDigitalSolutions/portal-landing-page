@@ -59,10 +59,28 @@ function parseTransformOptions(searchParams: URLSearchParams): TransformOptions 
   return { width, quality };
 }
 
+interface SecurityHeaderOptions {
+  forceDownload?: boolean;
+  filename?: string;
+}
+
+function sanitizeDownloadFilename(segment?: string): string {
+  if (!segment) return "document";
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    decoded = segment;
+  }
+  const cleaned = decoded.replaceAll(/["\r\n/\\]/g, "").trim();
+  return cleaned || "document";
+}
+
 function buildTargetUrl(segments: string[], searchParams: URLSearchParams, apiOrigin: string): URL | null {
   const cleanSearch = new URLSearchParams(searchParams);
   cleanSearch.delete("w");
   cleanSearch.delete("q");
+  cleanSearch.delete("download");
   const qs = cleanSearch.toString();
   const encodedPath = segments.map((s) => encodeURIComponent(s)).join("/");
   try {
@@ -75,14 +93,26 @@ function buildTargetUrl(segments: string[], searchParams: URLSearchParams, apiOr
   }
 }
 
-function buildSecurityHeaders(contentType: string, cacheControl: string, contentLength?: number): Headers {
+function buildSecurityHeaders(
+  contentType: string,
+  cacheControl: string,
+  contentLength?: number,
+  options?: SecurityHeaderOptions
+): Headers {
   const mimeType = contentType.split(";")[0]?.trim().toLowerCase() ?? "";
+  const safeName = sanitizeDownloadFilename(options?.filename);
   const headers = new Headers({
     "Content-Type": contentType,
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
   });
-  if (!SAFE_RASTER_MIME_TYPES.has(mimeType)) {
+  if (options?.forceDownload) {
+    headers.set("Content-Disposition", `attachment; filename="${safeName}"`);
+    headers.set("Content-Security-Policy", "default-src 'none'; sandbox;");
+  } else if (mimeType === "application/pdf") {
+    headers.set("Content-Disposition", `inline; filename="${safeName}"`);
+    headers.set("Content-Security-Policy", "default-src 'self'; object-src 'self'; script-src 'none';");
+  } else if (!SAFE_RASTER_MIME_TYPES.has(mimeType)) {
     headers.set("Content-Security-Policy", "default-src 'self'; script-src 'none'; sandbox;");
   }
   if (contentLength !== undefined) headers.set("Content-Length", String(contentLength));
@@ -111,17 +141,21 @@ async function readUpstreamBuffer(upstream: Response): Promise<Buffer | Response
   return Buffer.from(data);
 }
 
-async function buildPassthroughResponse(upstream: Response, method: "GET" | "HEAD"): Promise<Response> {
+async function buildPassthroughResponse(
+  upstream: Response,
+  method: "GET" | "HEAD",
+  options?: SecurityHeaderOptions
+): Promise<Response> {
   const rawType = upstream.headers.get("content-type") ?? "application/octet-stream";
   if (method === "HEAD") {
-    const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL);
+    const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL, undefined, options);
     copyHeaders(upstream.headers, headers, HEAD_PASSTHROUGH_HEADERS);
     return new Response(null, { status: upstream.status, headers });
   }
 
   const declaredBytes = Number.parseInt(upstream.headers.get("content-length") ?? "0", 10);
   if (Number.isFinite(declaredBytes) && declaredBytes > MAX_OPTIMIZE_BYTES) {
-    const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL);
+    const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL, undefined, options);
     copyHeaders(upstream.headers, headers, META_HEADERS);
     return new Response(upstream.body, { status: upstream.status, headers });
   }
@@ -129,7 +163,7 @@ async function buildPassthroughResponse(upstream: Response, method: "GET" | "HEA
   const inputOrErr = await readUpstreamBuffer(upstream);
   if (inputOrErr instanceof Response) return inputOrErr;
 
-  const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL, inputOrErr.byteLength);
+  const headers = buildSecurityHeaders(rawType, RAW_CACHE_CONTROL, inputOrErr.byteLength, options);
   copyHeaders(upstream.headers, headers, META_HEADERS);
   return new Response(new Uint8Array(inputOrErr), { status: upstream.status, headers });
 }
@@ -176,7 +210,10 @@ async function proxyMedia(request: NextRequest, context: MediaRouteContext, meth
   const { path } = await context.params;
   if (!isValidPathSegments(path)) return new Response("Invalid media path", { status: 400 });
 
-  const transform = parseTransformOptions(request.nextUrl.searchParams);
+  const forceDownload = request.nextUrl.searchParams.get("download") === "1";
+  const filename = sanitizeDownloadFilename(path[path.length - 1]);
+  const securityOptions: SecurityHeaderOptions = { forceDownload, filename };
+  const transform = forceDownload ? null : parseTransformOptions(request.nextUrl.searchParams);
   const targetUrl = buildTargetUrl(path, request.nextUrl.searchParams, getBackendOrigin());
   if (!targetUrl) return new Response("Invalid media target", { status: 400 });
 
@@ -204,7 +241,7 @@ async function proxyMedia(request: NextRequest, context: MediaRouteContext, meth
 
   if (!upstream.ok) return new Response(null, { status: upstream.status });
   if (transform && method === "GET") return optimizeImageResponse(upstream, transform);
-  return buildPassthroughResponse(upstream, method);
+  return buildPassthroughResponse(upstream, method, securityOptions);
 }
 
 export async function GET(request: NextRequest, context: MediaRouteContext): Promise<Response> {

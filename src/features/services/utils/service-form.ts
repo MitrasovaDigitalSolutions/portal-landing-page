@@ -48,6 +48,73 @@ export function formatServiceCurrencyPreview(
   return note ? `${formatted} ${note}` : formatted;
 }
 
+export const SERVICE_DOCUMENT_ACCEPT =
+  ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt";
+
+export const SERVICE_DOCUMENT_EXTENSIONS = new Set([
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "csv",
+  "txt",
+]);
+
+export const SERVICE_DOCUMENT_MAX_BYTES = 10 * 1024 * 1024;
+
+export function extractDocumentFileName(urlOrPath?: string | null): string {
+  if (!urlOrPath) {
+    return "Dokumen Lampiran";
+  }
+  const clean = urlOrPath.split("?")[0]?.split("#")[0] ?? "";
+  const rawName = clean.split("/").pop()?.trim() ?? "";
+  if (!rawName) {
+    return "Dokumen Lampiran";
+  }
+  try {
+    return decodeURIComponent(rawName);
+  } catch {
+    return rawName;
+  }
+}
+
+export function getDocumentExtensionLabel(urlOrPath?: string | null): string {
+  if (!urlOrPath) {
+    return "FILE";
+  }
+  const clean = urlOrPath.split("?")[0]?.split("#")[0] ?? "";
+  const ext = clean.split(".").pop()?.trim().toUpperCase() ?? "";
+  return ext.length > 0 && ext.length <= 6 ? ext : "FILE";
+}
+
+export function formatDocumentSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) {
+    return "0 B";
+  }
+  if (bytes >= 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  if (bytes >= 1024) {
+    return `${Math.round(bytes / 1024)} KB`;
+  }
+  return `${bytes} B`;
+}
+
+export function hasServiceDocument(
+  service: ServiceItem | null,
+  documentFile: File | null,
+  removeDocument: boolean
+): boolean {
+  if (documentFile instanceof File) {
+    return true;
+  }
+  const hasExisting = Boolean(service?.document_url ?? service?.document_path);
+  return hasExisting && !removeDocument;
+}
+
 export function getInitialServiceFormValues(
   service: ServiceItem | null,
   types: ServiceType[]
@@ -68,6 +135,8 @@ export function getInitialServiceFormValues(
     thumbnail: null,
     icon: null,
     images: [],
+    document: null,
+    remove_document: false,
   };
 }
 
@@ -80,7 +149,7 @@ export function buildServiceFormData(values: ServiceFormValues): FormData {
       ? String(Math.trunc(values.price))
       : "";
 
-  return new FormDataBuilder()
+  const builder = new FormDataBuilder()
     .appendText("name", values.name.trim())
     .appendText("slug", values.slug.trim())
     .appendText("service_type_id", values.service_type_id)
@@ -95,5 +164,11 @@ export function buildServiceFormData(values: ServiceFormValues): FormData {
     .appendFile("thumbnail", values.thumbnail)
     .appendFile("icon", values.icon)
     .appendFiles("images", values.images)
-    .build();
+    .appendFile("document", values.document);
+
+  if (!values.document && values.remove_document) {
+    builder.appendBoolean("remove_document", true);
+  }
+
+  return builder.build();
 }

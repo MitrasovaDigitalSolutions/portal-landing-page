@@ -29,4 +29,6 @@ export interface ServiceFormValues {
   thumbnail: File | null;
   icon: File | null;
   images: File[];
+  document: File | null;
+  remove_document: boolean;
 }

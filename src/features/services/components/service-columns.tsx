@@ -1,10 +1,11 @@
 "use client";
 
-import { Layers } from "lucide-react";
+import { FileText, Layers } from "lucide-react";
 import { SmartImage } from "@/components/shared/smart-image";
 import { Badge } from "@/components/ui/badge";
 import type { DataTableColumnDef } from "@/components/ui/data-table";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { getDocumentExtensionLabel } from "@/features/services/utils/service-form";
 import type { ServiceItem, ServiceType } from "@/types/cms.types";
 import { resolveMediaUrl } from "@/utils/media";
 
@@ -33,6 +34,7 @@ export function buildServiceColumns(
         const thumbUrl = resolveMediaUrl(
           item.thumbnail_url ?? item.thumbnail_path
         );
+        const docSource = item.document_url ?? item.document_path;
         return (
           <div className="flex max-w-md items-center gap-3">
             {thumbUrl ? (
@@ -49,9 +51,17 @@ export function buildServiceColumns(
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
-                {item.name}
-              </p>
+              <div className="flex items-center gap-1.5">
+                <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                  {item.name}
+                </p>
+                {docSource ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <FileText className="size-2.5" />
+                    <span>{getDocumentExtensionLabel(docSource)}</span>
+                  </span>
+                ) : null}
+              </div>
               <p className="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
                 {item.short_desc}
               </p>

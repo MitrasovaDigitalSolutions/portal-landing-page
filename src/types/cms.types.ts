@@ -61,6 +61,8 @@ export interface ServiceItem {
   features: string[] | null;
   price: number | null;
   price_note: string | null;
+  document_path?: string | null;
+  document_url?: string | null;
   is_featured: boolean;
   is_active: boolean;
   order: number;
@@ -228,17 +230,8 @@ export interface ReplaceMediaResult {
 }
 
 export type SectionFieldType =
-  | "text"
-  | "textarea"
-  | "richtext"
-  | "url"
-  | "image"
-  | "number"
-  | "boolean"
-  | "select"
-  | "list"
-  | "group"
-  | "repeater";
+  | "text" | "textarea" | "richtext" | "url" | "image"
+  | "number" | "boolean" | "select" | "list" | "group" | "repeater";
 
 export interface SectionFieldSchema {
   name: string;
